@@ -164,17 +164,8 @@ input, select, textarea { font: inherit; color: var(--ink); }
 .topbar.is-solid { transform: translateY(calc(-1 * var(--ann))); }
 .topbar.on-dark .nav { background: rgba(46, 33, 16, 0.92); color: var(--on-dark); border-color: var(--line-dark); }
 .topbar.on-dark .logo,
-.topbar.on-dark .icon-btn,
-.topbar.on-dark .nav-links-inline a { color: var(--on-dark); }
+.topbar.on-dark .icon-btn { color: var(--on-dark); }
 .nav-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.nav-links-inline { display: none; align-items: center; gap: 16px; min-width: 0; }
-.nav-links-inline a {
-  text-decoration: none; font: 500 10.5px/1 var(--ui); letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--muted); transition: color 200ms; white-space: nowrap;
-}
-.nav-links-inline a:hover, .nav-links-inline a.is-active { color: var(--ink); font-weight: 600; }
-@media (min-width: 1180px) { .nav-links-inline { display: flex; } }
-@media (min-width: 1340px) { .nav-links-inline { gap: 20px; } .nav-links-inline a { font-size: 11px; letter-spacing: 0.16em; } }
 
 .nav-right { display: flex; align-items: center; justify-content: flex-end; gap: 4px; min-width: 0; }
 .nav-right .btn { margin-left: 8px; min-height: 36px; padding: 0 16px; }
