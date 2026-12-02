@@ -5,6 +5,14 @@ import { ApiError } from "../utils/ApiError.js";
 
 const COOKIE_NAME = "ms_token";
 
+export function getCookieSecurity() {
+  const crossOriginHttps = env.isProd && env.clientOrigin.toLowerCase().includes("https://");
+  return {
+    sameSite: crossOriginHttps ? "none" : "lax",
+    secure: env.isProd || crossOriginHttps,
+  };
+}
+
 function getJwtSecret() {
   if (!env.jwtSecret) {
     throw new ApiError(500, "Server authentication secret is not configured (JWT_SECRET).");
@@ -19,20 +27,22 @@ export function signAuthToken(user) {
 }
 
 export function setAuthCookie(res, token) {
+  const { sameSite, secure } = getCookieSecurity();
   res.cookie(COOKIE_NAME, token, {
     httpOnly: true,
-    sameSite: "lax",
-    secure: env.isProd,
+    sameSite,
+    secure,
     path: "/",
     maxAge: 7 * 24 * 60 * 60 * 1000,
   });
 }
 
 export function clearAuthCookie(res) {
+  const { sameSite, secure } = getCookieSecurity();
   res.clearCookie(COOKIE_NAME, {
     httpOnly: true,
-    sameSite: "lax",
-    secure: env.isProd,
+    sameSite,
+    secure,
     path: "/",
   });
 }

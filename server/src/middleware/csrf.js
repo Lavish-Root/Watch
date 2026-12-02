@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
-import { env } from "../config/env.js";
 import { ApiError } from "../utils/ApiError.js";
+import { getCookieSecurity } from "./auth.js";
 
 const CSRF_COOKIE = "ms_csrf";
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
@@ -8,10 +8,11 @@ const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 export function issueCsrfToken(req, res) {
   const existing = req.cookies?.[CSRF_COOKIE];
   const token = existing && existing.length >= 32 ? existing : crypto.randomBytes(32).toString("hex");
+  const { sameSite, secure } = getCookieSecurity();
   res.cookie(CSRF_COOKIE, token, {
     httpOnly: false,
-    sameSite: "lax",
-    secure: env.isProd,
+    sameSite,
+    secure,
     path: "/",
     maxAge: 24 * 60 * 60 * 1000,
   });

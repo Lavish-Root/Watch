@@ -34,7 +34,7 @@ app.use(
 const allowedOrigins = new Set(
   env.clientOrigin
     .split(",")
-    .map((s) => s.trim())
+    .map((s) => s.trim().replace(/\/+$/, ""))
     .filter(Boolean)
 );
 
