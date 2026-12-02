@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { Search, SlidersHorizontal } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Compass, Search, ShieldCheck, SlidersHorizontal, Sparkles } from "lucide-react";
 import { ProductCard } from "../components/ProductCard";
 import { QuickViewModal } from "../components/QuickViewModal";
 import { useSettings } from "../context/SettingsContext";
@@ -8,15 +9,113 @@ import { useDebounce } from "../hooks/useDebounce";
 import { useDocumentSeo } from "../hooks/useDocumentSeo";
 import { queryFallbackProducts } from "../data/catalogFallback";
 import { apiRequest } from "../services/api";
+import { formatINR } from "../services/format";
 
 const COLLECTION_TITLES = {
-  all: { title: "Our Collection", sub: "Discover luxury. Wear elegance. Men's and women's timepieces from MS WATCHES." },
-  mens: { title: "Men's Watches", sub: "Architectural cases, open-worked calibres, and tri-compax chronographs." },
-  womens: { title: "Women's Watches", sub: "Refined 38–39 mm dress proportions in fired enamel and sunray finishes." },
-  "new-arrivals": { title: "New Arrivals", sub: "Latest editions arriving directly from our horological bench." },
-  "best-sellers": { title: "Best Sellers", sub: "Collector favourites sought after for balance and timeless poise." },
-  featured: { title: "Luxury Collection", sub: "Signature references curated by MS WATCHES." },
-  sale: { title: "Boutique Sale", sub: "Privileged pricing on select curated MS WATCHES references." },
+  all: {
+    lead: "Our",
+    accent: "Collection",
+    title: "Our Collection",
+    sub: "Discover luxury. Wear elegance. Men's and women's timepieces from MS WATCHES.",
+    refName: "Calibre Ouvert",
+    refSpec: "41 mm · Rose Gold Open-Worked",
+    refSlug: "calibre-ouvert-rose-gold",
+    refPrice: 42500,
+    watchImg: "/assets/img/w1_top.webp",
+    loupeImg: "/assets/img/detail_movement-512.webp",
+    loupeLabel: "Open-Worked Plate",
+  },
+  mens: {
+    lead: "Men's",
+    accent: "Watches",
+    title: "Men's Watches",
+    sub: "Architectural cases, open-worked calibres, and tri-compax chronographs.",
+    refName: "Nuit Noire",
+    refSpec: "42 mm · Obsidian Case & Gold Hands",
+    refSlug: "nuit-noire-obsidian",
+    refPrice: 25500,
+    watchImg: "/assets/img/w6_top.webp",
+    loupeImg: "/assets/img/detail_crown-512.webp",
+    loupeLabel: "Knurled Crown",
+  },
+  womens: {
+    lead: "Women's",
+    accent: "Watches",
+    title: "Women's Watches",
+    sub: "Refined 38–39 mm dress proportions in fired enamel and sunray finishes.",
+    refName: "Heure Ivoire",
+    refSpec: "38 mm · Fired Ivory Enamel",
+    refSlug: "heure-ivoire-enamel",
+    refPrice: 27200,
+    watchImg: "/assets/img/w2_top.webp",
+    loupeImg: "/assets/img/detail_dial-512.webp",
+    loupeLabel: "Fired Enamel Dial",
+  },
+  "new-arrivals": {
+    lead: "New",
+    accent: "Arrivals",
+    title: "New Arrivals",
+    sub: "Latest editions arriving directly from our horological bench.",
+    refName: "Forêt",
+    refSpec: "39 mm · Forest Sunray Gold",
+    refSlug: "foret-emerald-gold",
+    refPrice: 30600,
+    watchImg: "/assets/img/w4_top.webp",
+    loupeImg: "/assets/img/detail_balance-512.webp",
+    loupeLabel: "18-Screw Balance",
+  },
+  "best-sellers": {
+    lead: "Best",
+    accent: "Sellers",
+    title: "Best Sellers",
+    sub: "Collector favourites sought after for balance and timeless poise.",
+    refName: "Minuit",
+    refSpec: "40 mm · Midnight Blue Steel",
+    refSlug: "minuit-steel-sunray",
+    refPrice: 22400,
+    watchImg: "/assets/img/w3_top.webp",
+    loupeImg: "/assets/img/detail_balance-512.webp",
+    loupeLabel: "6 Hz Escapement",
+  },
+  featured: {
+    lead: "Luxury",
+    accent: "Collection",
+    title: "Luxury Collection",
+    sub: "Signature references curated by MS WATCHES.",
+    refName: "Calibre Ouvert",
+    refSpec: "41 mm · Hand-Wound Skeleton",
+    refSlug: "calibre-ouvert-rose-gold",
+    refPrice: 42500,
+    watchImg: "/assets/img/w1_top.webp",
+    loupeImg: "/assets/img/detail_movement-512.webp",
+    loupeLabel: "Gilded Gear Train",
+  },
+  sale: {
+    lead: "Boutique",
+    accent: "Sale",
+    title: "Boutique Sale",
+    sub: "Privileged pricing on select curated MS WATCHES references.",
+    refName: "Saumon",
+    refSpec: "39 mm · Copper Salmon Sunray",
+    refSlug: "saumon-small-seconds",
+    refPrice: 23600,
+    watchImg: "/assets/img/w5_top.webp",
+    loupeImg: "/assets/img/detail_dial-512.webp",
+    loupeLabel: "Small Seconds Dial",
+  },
+  "atelier-editions": {
+    lead: "Atelier",
+    accent: "Editions",
+    title: "Atelier Editions",
+    sub: "Signature hand-finished dials and open-worked calibres.",
+    refName: "Calibre Ouvert",
+    refSpec: "41 mm · Signature Edition",
+    refSlug: "calibre-ouvert-rose-gold",
+    refPrice: 42500,
+    watchImg: "/assets/img/w1_top.webp",
+    loupeImg: "/assets/img/detail_movement-512.webp",
+    loupeLabel: "Bevelled Bridges",
+  },
 };
 
 export function CatalogPage() {
@@ -43,11 +142,19 @@ export function CatalogPage() {
   const [quickProduct, setQuickProduct] = useState(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
+  const matchedCat = categories.find((c) => c.slug === activeCollection);
   const meta = COLLECTION_TITLES[activeCollection] || {
-    title: categories.find((c) => c.slug === activeCollection)?.name || "Collection",
-    sub:
-      categories.find((c) => c.slug === activeCollection)?.description ||
-      "Explore curated luxury watches from MS WATCHES.",
+    lead: matchedCat?.name || "Curated",
+    accent: "Edition",
+    title: matchedCat?.name || "Collection",
+    sub: matchedCat?.description || "Explore curated luxury watches from MS WATCHES.",
+    refName: "Calibre Ouvert",
+    refSpec: "41 mm · Rose Gold Open-Worked",
+    refSlug: "calibre-ouvert-rose-gold",
+    refPrice: 42500,
+    watchImg: "/assets/img/w1_top.webp",
+    loupeImg: "/assets/img/detail_movement-512.webp",
+    loupeLabel: "Open-Worked Plate",
   };
 
   useDocumentSeo({
@@ -133,25 +240,104 @@ export function CatalogPage() {
 
   return (
     <div className="page-shell container">
-      {/* Dark Macro Hero Banner */}
-      <div className="catalog-hero">
-        <div>
-          <p className="eyebrow">MS WATCHES · Curated Shop</p>
-          <h1 className="display-title" style={{ marginTop: 8 }}>
-            {meta.title}
+      {/* Horological Atelier Hero Banner */}
+      <section className="catalog-hero" aria-label={meta.title}>
+        <div className="ch-backdrop-ring" aria-hidden="true" />
+        <div className="ch-corner ch-corner-tl" aria-hidden="true" />
+        <div className="ch-corner ch-corner-br" aria-hidden="true" />
+
+        <div className="ch-copy">
+          <p className="eyebrow">
+            <span className="ch-dot" aria-hidden="true" />
+            MS WATCHES · Curated Boutique
+          </p>
+          <h1 className="display-title ch-title">
+            {meta.lead} <span className="it">{meta.accent}</span>
           </h1>
-          <p className="section-sub" style={{ marginTop: 10 }}>
-            {meta.sub}
-          </p>
-          <p style={{ marginTop: 14, fontSize: 12.5, color: "var(--gold-deep)" }}>
-            Home / Shop {activeCollection !== "all" ? `/ ${meta.title}` : ""} · {pagination.total} timepiece
-            {pagination.total === 1 ? "" : "s"}
-          </p>
+          <p className="section-sub ch-sub">{meta.sub}</p>
+
+          <ul className="ch-pillars">
+            <li>
+              <Compass size={13} /> Bench-Regulated
+            </li>
+            <li>
+              <Sparkles size={13} /> Sapphire Crystal
+            </li>
+            <li>
+              <ShieldCheck size={13} /> Insured Delivery
+            </li>
+          </ul>
+
+          <div className="ch-meta-bar">
+            <span className="ch-crumb">
+              Home / Shop {activeCollection !== "all" ? `/ ${meta.title}` : ""}
+            </span>
+            <span className="ch-count-pill">
+              {pagination.total} timepiece{pagination.total === 1 ? "" : "s"}
+            </span>
+          </div>
         </div>
-        <div className="catalog-hero-img">
-          <img src="/assets/img/w1_cushion.webp" alt="Calibre Ouvert luxury watch" />
+
+        <div className="ch-stage">
+          <div className="ch-dial-plate" aria-hidden="true">
+            <svg className="ch-dial-svg" viewBox="0 0 240 240">
+              <circle cx="120" cy="120" r="112" strokeDasharray="2 5.84" />
+              <circle cx="120" cy="120" r="94" strokeOpacity="0.45" />
+              <circle cx="120" cy="120" r="72" strokeDasharray="1 8" strokeOpacity="0.6" />
+              {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => (
+                <line
+                  key={deg}
+                  x1="120"
+                  y1="14"
+                  x2="120"
+                  y2="24"
+                  transform={`rotate(${deg} 120 120)`}
+                />
+              ))}
+            </svg>
+          </div>
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeCollection}
+              className="ch-watch-wrap"
+              initial={{ opacity: 0, y: 14, rotate: -6, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, rotate: -8, scale: 1 }}
+              exit={{ opacity: 0, y: -10, scale: 0.96 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <img
+                src={meta.watchImg}
+                alt={`${meta.refName} showcase timepiece`}
+                className="ch-watch-img"
+              />
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Sculptural Macro Detail Loupe */}
+          <div className="ch-loupe">
+            <div className="ch-loupe-lens">
+              <img src={meta.loupeImg} alt={meta.loupeLabel} />
+            </div>
+            <span className="ch-loupe-tag">{meta.loupeLabel}</span>
+          </div>
+
+          {/* Interactive Spotlight Plaque */}
+          <Link to={`/products/${meta.refSlug}`} className="ch-ref-plaque">
+            <div className="ch-ref-text">
+              <span className="ch-ref-kicker">Featured Reference</span>
+              <strong>{meta.refName}</strong>
+              <span>{meta.refSpec}</span>
+            </div>
+            <div className="ch-ref-cta">
+              <span className="ch-ref-price">{formatINR(meta.refPrice)}</span>
+              <span className="ch-ref-arrow" aria-hidden="true">
+                <ArrowUpRight size={15} />
+              </span>
+            </div>
+          </Link>
         </div>
-      </div>
+      </section>
 
       {/* Category Pills & Sort Row */}
       <div className="catalog-toolbar">
