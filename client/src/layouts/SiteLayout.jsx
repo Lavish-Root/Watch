@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { Heart, Menu, Minus, Plus, Search, ShoppingBag, Trash2, User, X } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
@@ -91,6 +91,24 @@ export function SiteLayout() {
               <Menu size={20} strokeWidth={1.4} />
               <span className="menu-word">Menu</span>
             </button>
+
+            <nav className="nav-links-inline" aria-label="Primary categories">
+              <NavLink to="/" end className={({ isActive }) => (isActive ? "is-active" : "")}>
+                Home
+              </NavLink>
+              <NavLink to="/collections" end className={({ isActive }) => (isActive ? "is-active" : "")}>
+                Shop
+              </NavLink>
+              <NavLink to="/collections/featured" className={({ isActive }) => (isActive ? "is-active" : "")}>
+                Collections
+              </NavLink>
+              <NavLink to="/about" className={({ isActive }) => (isActive ? "is-active" : "")}>
+                About
+              </NavLink>
+              <NavLink to="/contact" className={({ isActive }) => (isActive ? "is-active" : "")}>
+                Contact
+              </NavLink>
+            </nav>
           </div>
 
           <Link className="logo" to="/" aria-label="MS WATCHES home">

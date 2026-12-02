@@ -701,10 +701,10 @@
 .lux-menu-row {
   position: relative;
   display: grid;
-  grid-template-columns: 38px 1fr auto;
+  grid-template-columns: 1fr auto;
   align-items: center;
   gap: 14px;
-  padding: clamp(9px, 1.15vh, 14px) 12px;
+  padding: clamp(12px, 1.6vh, 18px) 14px;
   border-bottom: 1px solid var(--line);
   border-left: 2px solid transparent;
   text-decoration: none;
@@ -872,9 +872,9 @@
     padding: 0 9px;
   }
   .lux-menu-row {
-    grid-template-columns: 30px 1fr auto;
+    grid-template-columns: 1fr auto;
     gap: 10px;
-    padding: 10px 8px;
+    padding: 13px 12px;
   }
   .lux-menu-foot {
     flex-direction: column;

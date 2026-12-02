@@ -5,74 +5,44 @@ import { ArrowUpRight, Heart, Search, ShoppingBag, User, X } from "lucide-react"
 
 const MENU_ITEMS = [
   {
-    num: "01",
-    label: "The Flagship Stage",
-    sub: "Interactive Calibre Ouvert movement tour",
+    label: "Home",
     to: "/",
     image: "/assets/img/w1_cushion.webp",
     fit: "contain",
-    badge: "Signature Reference",
-    caption: "Open-worked rose gold movement with live mechanical hands.",
+    badge: "Flagship Stage",
+    caption: "Timeless elegance on your wrist — interactive horology showcase.",
   },
   {
-    num: "02",
-    label: "Men's Watches",
-    sub: "Chronographs, skeletonized & steel icons",
-    to: "/collections/mens",
+    label: "Shop",
+    to: "/collections",
     image: "/assets/img/w6_cushion.webp",
     fit: "contain",
-    badge: "Men's Collection",
-    caption: "Bold 40–42 mm cases engineered for architectural presence.",
+    badge: "All Timepieces",
+    caption: "Explore men's and women's curated luxury watches.",
   },
   {
-    num: "03",
-    label: "Women's Watches",
-    sub: "Fired enamel, sunray & tailored dress pieces",
-    to: "/collections/womens",
+    label: "Collections",
+    to: "/collections/featured",
     image: "/assets/img/w2_cushion.webp",
     fit: "contain",
-    badge: "Women's Collection",
-    caption: "Luminous 38–39 mm silhouettes crafted in warm gold and suede.",
+    badge: "Curated Editions",
+    caption: "Featured icons, new arrivals, and signature craft.",
   },
   {
-    num: "04",
-    label: "New Arrivals",
-    sub: "Latest editions fresh from the finishing bench",
-    to: "/collections/new-arrivals",
-    image: "/assets/img/w4_cushion.webp",
-    fit: "contain",
-    badge: "Latest Releases",
-    caption: "Botanical forest sunray and small-seconds collector dials.",
-  },
-  {
-    num: "05",
-    label: "Boutique Sale",
-    sub: "Privileged boutique pricing on select dials",
-    to: "/collections/sale",
-    image: "/assets/img/editorial_marble.webp",
-    fit: "cover",
-    badge: "Privileged Offers",
-    caption: "Up to 25% boutique savings on curated men's and women's pieces.",
-  },
-  {
-    num: "06",
-    label: "Boutique & Contact",
-    sub: "Store visit, Dolly Chai Wala feature & hours",
+    label: "About",
     to: "/about",
-    image: "/assets/img/detail_movement.webp",
+    image: "/assets/img/dolly_visit.webp",
     fit: "cover",
     badge: "MS WATCHES Maison",
-    caption: "Visit our flagship showroom or connect with our concierge.",
+    caption: "Discover our boutique ethos and Dolly Chai Wala's store visit.",
   },
   {
-    num: "07",
-    label: "Track Order",
-    sub: "Live insured dispatch status & order lookup",
-    to: "/orders",
-    image: "/assets/img/box-768.webp",
-    fit: "contain",
+    label: "Contact",
+    to: "/contact",
+    image: "/assets/img/detail_movement.webp",
+    fit: "cover",
     badge: "Client Concierge",
-    caption: "Every watch arrives insured in our lacquered presentation box.",
+    caption: "Visit the flagship boutique or connect with our watch concierge.",
   },
 ];
 
@@ -181,7 +151,7 @@ export function LuxuryMenu({
             <div className="lux-menu-grid">
               <nav aria-label="Main boutique navigation" className="lux-menu-nav">
                 <p className="eyebrow" style={{ color: "var(--gold-deep)", marginBottom: 10 }}>
-                  Boutique Directory
+                  Navigation
                 </p>
                 <ul>
                   {MENU_ITEMS.map((item, idx) => {
@@ -200,10 +170,8 @@ export function LuxuryMenu({
                           onFocus={() => setHoveredIdx(idx)}
                           onClick={onClose}
                         >
-                          <span className="lux-menu-num">{item.num}</span>
                           <span className="lux-menu-text">
                             <span className="lux-menu-title">{item.label}</span>
-                            <span className="lux-menu-sub">{item.sub}</span>
                           </span>
                           <ArrowUpRight className="lux-menu-arrow" size={20} strokeWidth={1.4} />
                         </Link>
