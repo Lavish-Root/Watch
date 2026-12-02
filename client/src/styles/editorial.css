@@ -695,16 +695,19 @@
   gap: clamp(24px, 4.5vw, 68px);
   align-items: center;
 }
+.lux-menu-mobile {
+  display: none;
+}
 .lux-menu-nav ul {
   border-top: 1px solid var(--line);
 }
 .lux-menu-row {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 38px 1fr auto;
   align-items: center;
   gap: 14px;
-  padding: clamp(12px, 1.6vh, 18px) 14px;
+  padding: clamp(9px, 1.15vh, 14px) 12px;
   border-bottom: 1px solid var(--line);
   border-left: 2px solid transparent;
   text-decoration: none;
@@ -856,6 +859,29 @@
     display: none;
   }
 }
+@media (max-width: 767px) {
+  .lux-menu-desktop {
+    display: none;
+  }
+  .lux-menu-mobile {
+    display: block;
+  }
+  .lux-menu-mobile .lux-menu-row {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    padding: 15px 12px;
+  }
+  .lux-menu-mobile .lux-menu-title {
+    font: 500 14px/1.2 var(--ui);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-style: normal;
+  }
+  .lux-menu-mobile .lux-menu-row.is-active .lux-menu-title {
+    font-weight: 600;
+    font-style: normal;
+  }
+}
 @media (max-width: 600px) {
   .lux-menu-top {
     grid-template-columns: auto 1fr;
@@ -872,9 +898,9 @@
     padding: 0 9px;
   }
   .lux-menu-row {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 30px 1fr auto;
     gap: 10px;
-    padding: 13px 12px;
+    padding: 10px 8px;
   }
   .lux-menu-foot {
     flex-direction: column;

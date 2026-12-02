@@ -3,47 +3,85 @@ import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Heart, Search, ShoppingBag, User, X } from "lucide-react";
 
-const MENU_ITEMS = [
+const DESKTOP_MENU_ITEMS = [
   {
-    label: "Home",
+    num: "01",
+    label: "The Flagship Stage",
+    sub: "Interactive Calibre Ouvert movement tour",
     to: "/",
     image: "/assets/img/w1_cushion.webp",
     fit: "contain",
-    badge: "Flagship Stage",
-    caption: "Timeless elegance on your wrist — interactive horology showcase.",
+    badge: "Signature Reference",
+    caption: "Open-worked rose gold movement with live mechanical hands.",
   },
   {
-    label: "Shop",
-    to: "/collections",
+    num: "02",
+    label: "Men's Watches",
+    sub: "Chronographs, skeletonized & steel icons",
+    to: "/collections/mens",
     image: "/assets/img/w6_cushion.webp",
     fit: "contain",
-    badge: "All Timepieces",
-    caption: "Explore men's and women's curated luxury watches.",
+    badge: "Men's Collection",
+    caption: "Bold 40–42 mm cases engineered for architectural presence.",
   },
   {
-    label: "Collections",
-    to: "/collections/featured",
+    num: "03",
+    label: "Women's Watches",
+    sub: "Fired enamel, sunray & tailored dress pieces",
+    to: "/collections/womens",
     image: "/assets/img/w2_cushion.webp",
     fit: "contain",
-    badge: "Curated Editions",
-    caption: "Featured icons, new arrivals, and signature craft.",
+    badge: "Women's Collection",
+    caption: "Luminous 38–39 mm silhouettes crafted in warm gold and suede.",
   },
   {
-    label: "About",
-    to: "/about",
-    image: "/assets/img/dolly_visit.webp",
+    num: "04",
+    label: "New Arrivals",
+    sub: "Latest editions fresh from the finishing bench",
+    to: "/collections/new-arrivals",
+    image: "/assets/img/w4_cushion.webp",
+    fit: "contain",
+    badge: "Latest Releases",
+    caption: "Botanical forest sunray and small-seconds collector dials.",
+  },
+  {
+    num: "05",
+    label: "Boutique Sale",
+    sub: "Privileged boutique pricing on select dials",
+    to: "/collections/sale",
+    image: "/assets/img/editorial_marble.webp",
     fit: "cover",
-    badge: "MS WATCHES Maison",
-    caption: "Discover our boutique ethos and Dolly Chai Wala's store visit.",
+    badge: "Privileged Offers",
+    caption: "Up to 25% boutique savings on curated men's and women's pieces.",
   },
   {
-    label: "Contact",
-    to: "/contact",
+    num: "06",
+    label: "Boutique & Contact",
+    sub: "Store visit, Dolly Chai Wala feature & hours",
+    to: "/about",
     image: "/assets/img/detail_movement.webp",
     fit: "cover",
-    badge: "Client Concierge",
-    caption: "Visit the flagship boutique or connect with our watch concierge.",
+    badge: "MS WATCHES Maison",
+    caption: "Visit our flagship showroom or connect with our concierge.",
   },
+  {
+    num: "07",
+    label: "Track Order",
+    sub: "Live insured dispatch status & order lookup",
+    to: "/orders",
+    image: "/assets/img/box-768.webp",
+    fit: "contain",
+    badge: "Client Concierge",
+    caption: "Every watch arrives insured in our lacquered presentation box.",
+  },
+];
+
+const MOBILE_MENU_ITEMS = [
+  { label: "Home", to: "/" },
+  { label: "Shop", to: "/collections" },
+  { label: "Collections", to: "/collections/featured" },
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
 ];
 
 export function LuxuryMenu({
@@ -64,14 +102,14 @@ export function LuxuryMenu({
 
   useEffect(() => {
     if (open) {
-      const currentIdx = MENU_ITEMS.findIndex((item) => item.to === location.pathname);
+      const currentIdx = DESKTOP_MENU_ITEMS.findIndex((item) => item.to === location.pathname);
       setHoveredIdx(currentIdx >= 0 ? currentIdx : 0);
       const t = setTimeout(() => closeBtnRef.current?.focus(), 60);
       return () => clearTimeout(t);
     }
   }, [open, location.pathname]);
 
-  const active = MENU_ITEMS[hoveredIdx] || MENU_ITEMS[0];
+  const active = DESKTOP_MENU_ITEMS[hoveredIdx] || DESKTOP_MENU_ITEMS[0];
 
   return (
     <AnimatePresence>
@@ -150,35 +188,69 @@ export function LuxuryMenu({
             {/* Editorial Split Body */}
             <div className="lux-menu-grid">
               <nav aria-label="Main boutique navigation" className="lux-menu-nav">
-                <p className="eyebrow" style={{ color: "var(--gold-deep)", marginBottom: 10 }}>
-                  Navigation
-                </p>
-                <ul>
-                  {MENU_ITEMS.map((item, idx) => {
-                    const isActive = idx === hoveredIdx;
-                    return (
-                      <motion.li
-                        key={item.to}
-                        initial={{ opacity: 0, y: 16 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.38, delay: 0.04 * idx, ease: [0.22, 1, 0.36, 1] }}
-                      >
-                        <Link
-                          to={item.to}
-                          className={`lux-menu-row${isActive ? " is-active" : ""}`}
-                          onMouseEnter={() => setHoveredIdx(idx)}
-                          onFocus={() => setHoveredIdx(idx)}
-                          onClick={onClose}
+                <div className="lux-menu-desktop">
+                  <p className="eyebrow" style={{ color: "var(--gold-deep)", marginBottom: 10 }}>
+                    Boutique Directory
+                  </p>
+                  <ul>
+                    {DESKTOP_MENU_ITEMS.map((item, idx) => {
+                      const isActive = idx === hoveredIdx;
+                      return (
+                        <motion.li
+                          key={item.to}
+                          initial={{ opacity: 0, y: 16 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.38, delay: 0.04 * idx, ease: [0.22, 1, 0.36, 1] }}
                         >
-                          <span className="lux-menu-text">
-                            <span className="lux-menu-title">{item.label}</span>
-                          </span>
-                          <ArrowUpRight className="lux-menu-arrow" size={20} strokeWidth={1.4} />
-                        </Link>
-                      </motion.li>
-                    );
-                  })}
-                </ul>
+                          <Link
+                            to={item.to}
+                            className={`lux-menu-row${isActive ? " is-active" : ""}`}
+                            onMouseEnter={() => setHoveredIdx(idx)}
+                            onFocus={() => setHoveredIdx(idx)}
+                            onClick={onClose}
+                          >
+                            <span className="lux-menu-num">{item.num}</span>
+                            <span className="lux-menu-text">
+                              <span className="lux-menu-title">{item.label}</span>
+                              <span className="lux-menu-sub">{item.sub}</span>
+                            </span>
+                            <ArrowUpRight className="lux-menu-arrow" size={20} strokeWidth={1.4} />
+                          </Link>
+                        </motion.li>
+                      );
+                    })}
+                  </ul>
+                </div>
+
+                <div className="lux-menu-mobile">
+                  <p className="eyebrow" style={{ color: "var(--gold-deep)", marginBottom: 10 }}>
+                    Navigation
+                  </p>
+                  <ul>
+                    {MOBILE_MENU_ITEMS.map((item, idx) => {
+                      const isActive = location.pathname === item.to;
+                      return (
+                        <motion.li
+                          key={item.to}
+                          initial={{ opacity: 0, y: 14 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.34, delay: 0.04 * idx, ease: [0.22, 1, 0.36, 1] }}
+                        >
+                          <Link
+                            to={item.to}
+                            className={`lux-menu-row${isActive ? " is-active" : ""}`}
+                            onClick={onClose}
+                          >
+                            <span className="lux-menu-text">
+                              <span className="lux-menu-title">{item.label}</span>
+                            </span>
+                            <ArrowUpRight className="lux-menu-arrow" size={18} strokeWidth={1.4} />
+                          </Link>
+                        </motion.li>
+                      );
+                    })}
+                  </ul>
+                </div>
               </nav>
 
               {/* Right Live Preview Spotlight */}
