@@ -1,0 +1,54 @@
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+
+export function EditorialShowcase() {
+  return (
+    <section className="editorial-campaign section-pad" aria-labelledby="campaign-heading">
+      <div className="container">
+        <div className="campaign-grid">
+          <motion.div
+            className="campaign-media"
+            initial={{ opacity: 0, scale: 0.98 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <img
+              src="/assets/img/editorial_marble.webp"
+              alt="MS WATCHES men's rose-gold open-worked chronograph and women's champagne dress watch resting on Nero Marquina marble"
+              loading="lazy"
+            />
+          </motion.div>
+
+          <motion.div
+            className="campaign-copy"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <p className="eyebrow" style={{ color: "var(--gold-deep)" }}>
+              MS WATCHES · Editorial Campaign
+            </p>
+            <h2 id="campaign-heading">
+              Architecture on the wrist, <span className="it" style={{ color: "var(--gold-deep)" }}>for him &amp; her.</span>
+            </h2>
+            <p>
+              From bold 42 mm open-worked chronographs to luminous 38 mm fired-enamel silhouettes, every MS WATCHES
+              reference balances weight, proportion, and quiet confidence.
+            </p>
+            <div className="campaign-actions">
+              <Link to="/collections/mens" className="btn btn-gold">
+                Men&apos;s Watches <ArrowRight size={15} />
+              </Link>
+              <Link to="/collections/womens" className="btn btn-line">
+                Women&apos;s Watches <ArrowRight size={15} />
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}

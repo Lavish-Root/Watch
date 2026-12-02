@@ -1,0 +1,15 @@
+{
+  "name": "ms-watches-mern",
+  "version": "2.0.0",
+  "private": true,
+  "description": "MS WATCHES MERN luxury watch e-commerce platform (client + server + preserved flagship stage)",
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev": "node -e \"const {spawn}=require('child_process');const s=spawn('npm',['--prefix','server','run','dev'],{stdio:'inherit',shell:true});const c=spawn('npm',['--prefix','client','run','dev'],{stdio:'inherit',shell:true});const stop=()=>{s.kill();c.kill();process.exit(0)};process.on('SIGINT',stop);process.on('SIGTERM',stop);\"",
+    "seed": "npm --prefix server run seed",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server run start",
+    "check": "npm --prefix client run build"
+  }
+}

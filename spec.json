@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "kit": {
+    "number": 121,
+    "slug": "spatial-horology",
+    "title": "Spatial Horology",
+    "niche": "product",
+    "tags": [
+      "product-rail",
+      "dolly-out-reveal",
+      "drag-orbit"
+    ],
+    "intent": "A watchmaker's shop whose open-worked watch lands on its cushion, turns past the collection and lets the camera into its movement",
+    "kicker": "A watchmaker's shop on one pinned stage: an open-worked watch stands between the words with gold hands keeping the visitor's own time, flies down onto a velvet roll where the collection of six turns past one at a time, then the camera goes into its movement with callouts drawn from the wheels, the rubies and the crown, pulls back into its lacquered box, and the box takes its place in the closing line. A swipe or a drag turns the collection, a tap opens one watch close up with Add to bag, and every watch, the roll and the box are built and rendered in Blender by the kit's own script",
+    "descriptor": "Watchmaker · the watch lands on its cushion and the camera goes into its movement",
+    "customisation": {
+      "level": "brandable",
+      "easy_to_change": [
+        "The house's name, every headline and line, all in assets/data.js",
+        "Each watch's name, price, label and the four facts its close look shows",
+        "The order of the collection, and which watch opens the page",
+        "The callouts in the zoom, the atelier's four close-ups and their words",
+        "Where checkout and the sign-up send, and the colours and type"
+      ],
+      "requires_new_media": [
+        "Your own watches: change the numbers in tools/watches.py (case size, metal, dial colour and finish, hands, strap) and render them again in Blender, then run tools/prepare.mjs",
+        "Photographs of real watches can replace the renders if each is shot straight down on a plain ground and again on the roll, framed the same way"
+      ],
+      "note": "Every watch, the velvet roll and the box are built from numbers and rendered in Cycles by tools/watches.py, which also measures where each dial sits on each picture so the page can land one on another. The house, its watches and its prices are invented."
+    },
+    "category": "product",
+    "business_name": "Spatial Horology",
+    "wordmark_color": "#17140f",
+    "card_aspect": "16/9"
+  },
+  "subject": {
+    "description": "bottle for product",
+    "concept_image": "input/concept.png",
+    "concept_source": "placeholder",
+    "mesh_source": "build-by-code",
+    "size_m": 0.25,
+    "brand_safe": true,
+    "placement": "center-low",
+    "scale": 1,
+    "rotation_deg": [
+      0,
+      35,
+      0
+    ]
+  },
+  "engine": {
+    "primary": "custom",
+    "catalog": "product-rail",
+    "secondary": "kinetic-type",
+    "fallback_mobile": "poster-parallax"
+  },
+  "camera": {
+    "hero": {
+      "preset": "orbit-slow",
+      "params": {
+        "speed": 0.04,
+        "tilt_deg": 8,
+        "position": [
+          0.26125,
+          0.075,
+          0.475
+        ],
+        "target": [
+          0,
+          0.04,
+          0
+        ],
+        "fov": 32
+      }
+    },
+    "scroll": {
+      "preset": "dolly-out-reveal",
+      "params": {
+        "from_z": 1.5,
+        "to_z": 6,
+        "pin_vh": 200
+      }
+    },
+    "path": "reference/camera-path.json"
+  },
+  "interactions": [
+    {
+      "type": "drag-orbit",
+      "target": "subject",
+      "mobile": "drag-orbit",
+      "reduced": "none"
+    },
+    {
+      "type": "magnetic-cta",
+      "target": "#cta-primary",
+      "range_px": 8,
+      "mobile": "none",
+      "reduced": "none"
+    }
+  ],
+  "scroll_bindings": [
+    {
+      "type": "section-reveal",
+      "section": "*"
+    },
+    {
+      "type": "progress-hud",
+      "section": "*"
+    }
+  ],
+  "lighting": {
+    "preset": "studio-3pt",
+    "post": [
+      "vignette"
+    ]
+  },
+  "tokens": "reference/tokens.json",
+  "layout": "reference/layout.png",
+  "sections": [
+    {
+      "id": "page",
+      "type": "text",
+      "headline": "Spatial Horology",
+      "subline": "A watchmaker's shop whose open-worked watch lands on its cushion, turns past the collection and lets the camera into its movement"
+    }
+  ],
+  "copy_status": "real",
+  "assets": {
+    "model": null,
+    "poster": "assets/poster.webp",
+    "env": null,
+    "depth": "reference/depth.webp",
+    "layers": [],
+    "frames": [],
+    "blend": null
+  },
+  "scene": {
+    "brief": "reference/scene-brief.json",
+    "swap_materials": [
+      "paint",
+      "trim"
+    ],
+    "explode_parts": []
+  },
+  "budget": {
+    "glb_max_mb": 2,
+    "tri_max": 60000,
+    "draw_calls_max": 100,
+    "js_max_kb": 350,
+    "lcp_max_s": 1.8,
+    "decoder": "draco"
+  },
+  "tools": [
+    "chatgpt-sites",
+    "claude-code",
+    "cursor",
+    "lovable",
+    "replit"
+  ],
+  "license": {
+    "type": "single-end-product",
+    "commercial": true
+  }
+}

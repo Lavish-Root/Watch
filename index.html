@@ -1,0 +1,217 @@
+<!doctype html>
+<!-- Licensed under Spatial Sites key SS-121-ZFPD67. Redistribution prohibited. https://spatialsites.co/licence -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spatial Horology · Time made by hand</title>
+  <meta name="description" content="Spatial Horology: six watches made slowly at one bench, from the open-worked Calibre Ouvert to an ivory enamel dress watch.">
+  <meta property="og:title" content="Spatial Horology · Time made by hand">
+  <meta property="og:description" content="Six watches made slowly at one bench.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#F3EEE5">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-latin-wght-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/w1_top_nohands.webp" imagesrcset="assets/img/w1_top_nohands-512.webp 512w, assets/img/w1_top_nohands.webp 1024w" imagesizes="(max-width: 767px) 62vw, 46vh">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="topbar" data-topbar>
+    <div class="announce" data-announce></div>
+    <header class="nav" data-nav>
+      <button class="icon-btn menu-btn" type="button" data-menu-open aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h12"/></svg><span class="menu-word">Menu</span>
+      </button>
+      <a class="logo" href="#top" data-logo></a>
+      <div class="nav-right">
+        <button class="icon-btn cart-btn" type="button" aria-label="Bag, 0 items" data-cart-open>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11Z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>
+          <span class="cart-count" data-cart-count>0</span>
+        </button>
+        <a class="btn btn-dark hide-xs" href="#collection">The collection</a>
+      </div>
+    </header>
+  </div>
+
+  <div class="menu" id="menu" data-menu hidden>
+    <button class="icon-btn menu-close" type="button" data-menu-close aria-label="Close menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <nav aria-label="Main"><ul data-menu-links></ul></nav>
+  </div>
+
+  <main id="main">
+    <!-- One pinned stage, one camera: the watch between the words, onto its cushion, the collection, into the
+         movement, out again, into its box, and the box into the statement. -->
+    <section class="stage" id="top" data-stage>
+      <div class="stage-bg" aria-hidden="true"></div>
+      <div class="guilloche" aria-hidden="true"></div>
+      <div class="dark" data-dark aria-hidden="true"></div>
+
+      <div class="hero" data-hero>
+        <h1 class="hero-type" data-hero-type></h1>
+        <div class="hero-tags" data-hero-tags></div>
+        <div class="hero-words" data-hero-words></div>
+        <figure class="plate pl-a" data-card="0"><img alt="" loading="lazy" decoding="async"><figcaption></figcaption></figure>
+        <figure class="plate pl-b" data-card="1"><img alt="" loading="lazy" decoding="async"><figcaption></figcaption></figure>
+      </div>
+
+      <div class="say" data-say>
+        <div class="say-labels" data-say-labels></div>
+        <p class="st-type say-type" data-say-type></p>
+      </div>
+
+      <div class="collection" id="collection" data-collection>
+        <div class="col-stage" data-col-stage>
+          <div class="col-slot" data-slot>
+            <img class="col-cushion" data-cushion-base src="assets/img/cushion-768.webp" srcset="assets/img/cushion-768.webp 768w, assets/img/cushion.webp 1536w" sizes="(max-width: 899px) 80vw, 60vh" alt="" aria-hidden="true">
+            <div class="col-watches" data-col-watches></div>
+          </div>
+          <div class="col-tags" data-col-tags></div>
+          <p class="col-hint" data-col-hint aria-hidden="true"></p>
+        </div>
+        <div class="col-copy">
+          <p class="eyebrow" data-col-label></p>
+          <h2 class="col-title" data-col-title></h2>
+          <div class="col-nav">
+            <button class="arrow" type="button" data-prev aria-label="Previous watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+            <button class="arrow" type="button" data-next aria-label="Next watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+            <span class="col-note" data-col-note></span>
+          </div>
+          <ul class="carousel" data-carousel aria-label="Watches"></ul>
+        </div>
+      </div>
+
+      <!-- The zoom: callouts drawn from points on the movement. -->
+      <div class="zoom-ui" data-zoom>
+        <svg class="zoom-lines" data-zlines aria-hidden="true"></svg>
+        <div class="zoom-dots" data-zdots aria-hidden="true"></div>
+        <div class="zoom-labels" data-zlabels aria-hidden="true"></div>
+        <ol class="zoom-list" data-zlist aria-label="What you are looking at"></ol>
+      </div>
+
+      <img class="say-watch" data-say-watch alt="" loading="lazy" decoding="async">
+
+      <!-- The box, open, with the signature watch on its roll. -->
+      <div class="boxc" data-boxc>
+        <img class="boxc-box" src="assets/img/box-768.webp" srcset="assets/img/box-768.webp 768w, assets/img/box.webp 1536w" sizes="(max-width: 767px) 86vw, 66vh" alt="" loading="lazy" decoding="async" data-boxc-img>
+      </div>
+
+      <!-- The travelling watch: its shadow, the picture, the hands that keep the visitor's time, a gleam on the glass. -->
+      <div class="flyer" data-flyer aria-hidden="true">
+        <div class="flyer-tilt" data-tilt>
+          <img class="flyer-shadow" data-shadow alt="">
+          <img class="flyer-watch" data-watch alt="" fetchpriority="high">
+          <div class="hands" data-hands>
+            <img data-hour alt="">
+            <img data-minute alt="">
+            <img data-second alt="">
+          </div>
+          <div class="glint" data-glint></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The atelier: four close-ups and what each shows. -->
+    <section class="atelier" id="atelier" aria-labelledby="atelier-title">
+      <div class="atelier-head">
+        <p class="eyebrow" data-atelier-label></p>
+        <h2 class="atelier-title" id="atelier-title" data-atelier-title></h2>
+      </div>
+      <ol class="atelier-grid" data-atelier></ol>
+    </section>
+
+    <section class="trust" aria-label="Buying a watch"><ul data-trust></ul></section>
+
+    <section class="signup" aria-labelledby="signup-title">
+      <div class="signup-inner">
+        <span class="mark-rule" aria-hidden="true"></span>
+        <h2 id="signup-title" class="signup-title" data-email-title></h2>
+        <p class="signup-offer" data-email-offer></p>
+        <form class="signup-form" data-signup novalidate>
+          <label class="sr" for="email-inline">Email address</label>
+          <input id="email-inline" type="email" name="email" placeholder="Email address" autocomplete="email" required>
+          <button class="btn btn-dark" type="submit" data-email-button></button>
+          <p class="form-note" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">
+    <div class="footer-top">
+      <a class="logo logo-footer" href="#top" data-logo></a>
+      <p class="footer-line" data-footer-line></p>
+    </div>
+    <nav class="footer-links" aria-label="Footer"><ul data-footer-links></ul></nav>
+    <p class="footer-copy">© <span data-year></span> <span data-name></span></p>
+  </footer>
+
+  <!-- The bag -->
+  <div class="drawer" data-drawer hidden>
+    <button class="drawer-shade" type="button" tabindex="-1" aria-label="Close bag" data-cart-close></button>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="drawer-head">
+        <h2 id="cart-title">Your bag</h2>
+        <button class="icon-btn" type="button" data-cart-close aria-label="Close bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <ul class="drawer-items" data-cart-items></ul>
+      <div class="drawer-foot">
+        <p class="drawer-sub"><span>Subtotal</span><span data-cart-subtotal></span></p>
+        <p class="drawer-note" data-cart-note></p>
+        <button class="btn btn-dark btn-wide" type="button" data-checkout>Checkout</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Sign-up pop-up -->
+  <div class="pop" data-pop hidden>
+    <button class="pop-shade" type="button" tabindex="-1" aria-label="Close" data-pop-close></button>
+    <div class="pop-card" role="dialog" aria-modal="true" aria-labelledby="pop-title">
+      <button class="icon-btn pop-x" type="button" data-pop-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <img class="pop-img" src="assets/img/detail_balance-512.webp" alt="" loading="lazy">
+      <div class="pop-body">
+        <h2 id="pop-title" data-email-title></h2>
+        <p data-email-offer></p>
+        <form class="signup-form" data-signup novalidate>
+          <label class="sr" for="email-pop">Email address</label>
+          <input id="email-pop" type="email" name="email" placeholder="Email address" autocomplete="email" required>
+          <button class="btn btn-dark" type="submit" data-email-button></button>
+          <p class="form-note" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- A watch close up: one screen, nothing to scroll inside it; a scroll puts it away where the page was. -->
+  <div class="look" data-look hidden>
+    <button class="look-shade" type="button" tabindex="-1" aria-label="Close" data-look-close></button>
+    <article class="look-panel" role="dialog" aria-modal="true" aria-labelledby="look-name">
+      <button class="icon-btn look-x" type="button" data-look-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      <div class="look-media" data-look-media>
+        <img data-look-img alt="" decoding="async">
+        <button class="arrow look-arrow look-prev" type="button" data-look-prev aria-label="Previous watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+        <button class="arrow look-arrow look-next" type="button" data-look-next aria-label="Next watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+      <div class="look-info">
+        <p class="eyebrow" data-look-house></p>
+        <h2 class="look-name" id="look-name" data-look-name></h2>
+        <p class="look-price"><span data-look-price></span> <span class="look-ex" data-look-ex></span></p>
+        <ul class="look-specs" data-look-specs></ul>
+        <button class="btn btn-dark btn-wide" type="button" data-look-add>Add to bag</button>
+        <div class="look-foot"><p class="look-hint" data-look-hint></p><div class="look-dots" data-look-dots aria-hidden="true"></div></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
