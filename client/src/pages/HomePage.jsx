@@ -1,6 +1,11 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, Clock, Headphones, PackageCheck, RefreshCw, ShieldCheck } from "lucide-react";
+
+gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 import { HeroStage } from "../components/HeroStage";
 import { ProductCard } from "../components/ProductCard";
 import { QuickViewModal } from "../components/QuickViewModal";
@@ -132,10 +137,47 @@ export function HomePage() {
     }
   };
 
+  const homeRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const scope = homeRef.current;
+    if (!scope) return;
+    const ctx = gsap.context(() => {
+      const animateGroup = (selector, yDist = 20) => {
+        gsap.utils.toArray(selector).forEach((el, i) => {
+          gsap.from(el, {
+            autoAlpha: 0,
+            y: yDist,
+            duration: 0.65,
+            ease: "power2.out",
+            delay: (i % 4) * 0.06,
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 94%",
+              once: true,
+            },
+          });
+        });
+      };
+
+      animateGroup(".metrics-bar .metric-item", 16);
+      animateGroup(".dual-card", 22);
+      animateGroup(".cat-card", 22);
+      animateGroup(".atelier-head, .atelier-grid li", 24);
+      animateGroup(".trust li", 20);
+      animateGroup(".signup-inner > *", 18);
+    }, homeRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <>
       {/* Preserved GSAP ScrollTrigger Pinned Stage */}
       <HeroStage liveProducts={products} />
+
+      <div ref={homeRef}>
 
       {/* Boutique Highlights Metrics Strip */}
       <section className="metrics-bar" aria-label="MS WATCHES highlights">
@@ -366,6 +408,7 @@ export function HomePage() {
       </section>
 
       <QuickViewModal product={quickProduct} onClose={() => setQuickProduct(null)} />
+      </div>
     </>
   );
 }

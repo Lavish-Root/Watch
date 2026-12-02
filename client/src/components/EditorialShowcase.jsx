@@ -9,10 +9,10 @@ export function EditorialShowcase() {
         <div className="campaign-grid">
           <motion.div
             className="campaign-media"
-            initial={{ opacity: 0.98, scale: 0.985 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, scale: 0.96, y: 18 }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
             <img
               src="/assets/img/editorial_marble.webp"
@@ -23,10 +23,10 @@ export function EditorialShowcase() {
 
           <motion.div
             className="campaign-copy"
-            initial={{ opacity: 0.98, y: 12 }}
+            initial={{ opacity: 0, y: 22 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           >
             <p className="eyebrow" style={{ color: "var(--gold-deep)" }}>
               MS WATCHES · Editorial Campaign
