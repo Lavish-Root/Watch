@@ -427,13 +427,36 @@
   color: var(--muted);
 }
 .ch-count-pill {
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 4px;
   background: var(--ink);
   color: var(--bg);
   font: 600 10.5px/1 var(--ui);
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+.ch-inline-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  font-size: 12px;
+  color: var(--muted);
+  transition: border-color 200ms, transform 200ms var(--ease);
+}
+.ch-inline-ref strong {
+  color: var(--ink);
+}
+.ch-inline-ref svg {
+  color: var(--gold-deep);
+}
+.ch-inline-ref:hover {
+  border-color: var(--gold);
+  transform: translateY(-1px);
 }
 .ch-stage {
   position: relative;
@@ -444,10 +467,13 @@
 }
 .ch-dial-plate {
   position: absolute;
-  width: clamp(220px, 24vw, 310px);
-  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: clamp(238px, 24vw, 316px);
+  height: clamp(238px, 24vw, 316px);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(248, 243, 235, 0.9) 0%, rgba(235, 227, 211, 0.45) 58%, transparent 74%);
+  background: radial-gradient(circle, rgba(248, 243, 235, 0.92) 0%, rgba(235, 227, 211, 0.48) 58%, transparent 74%);
   display: grid;
   place-items: center;
   pointer-events: none;
@@ -457,129 +483,91 @@
   height: 100%;
   fill: none;
   stroke: var(--gold);
-  stroke-width: 1.2;
-  opacity: 0.72;
+  stroke-width: 1.25;
+  opacity: 0.78;
   animation: ch-rotate 48s linear infinite;
 }
 @keyframes ch-rotate {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
-.ch-watch-wrap {
+.ch-watch-circle-link {
   position: relative;
   z-index: 2;
-  height: clamp(210px, 24vw, 290px);
   display: grid;
   place-items: center;
+  border-radius: 50%;
+  text-decoration: none;
 }
-.ch-watch-img {
-  height: 100%;
-  width: auto;
-  object-fit: contain;
-  filter: drop-shadow(10px 22px 24px rgba(46, 33, 16, 0.28));
-  transition: transform 550ms var(--ease);
-}
-.catalog-hero:hover .ch-watch-img {
-  transform: scale(1.04) rotate(2deg);
-}
-.ch-loupe {
-  position: absolute;
-  left: 4%;
-  bottom: 14px;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-.ch-loupe-lens {
-  width: 78px;
-  height: 78px;
+.ch-watch-circle {
+  position: relative;
+  width: clamp(164px, 16.8vw, 220px);
+  height: clamp(164px, 16.8vw, 220px);
   border-radius: 50%;
   overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #2e2110 0%, #1c140b 100%);
   border: 2px solid var(--gold);
-  box-shadow: 0 0 0 4px rgba(241, 234, 223, 0.8), 0 14px 28px -10px rgba(46, 33, 16, 0.45);
-  background: var(--ink);
+  box-shadow:
+    0 0 0 6px rgba(241, 234, 223, 0.78),
+    0 22px 42px -14px rgba(46, 33, 16, 0.42),
+    inset 0 0 18px rgba(0, 0, 0, 0.45);
+  transition: transform 420ms var(--ease), border-color 260ms, box-shadow 420ms var(--ease);
 }
-.ch-loupe-lens img {
+.ch-watch-circle-link:hover .ch-watch-circle {
+  transform: scale(1.04);
+  border-color: var(--ink);
+  box-shadow:
+    0 0 0 7px rgba(170, 148, 119, 0.35),
+    0 26px 48px -14px rgba(46, 33, 16, 0.48);
+}
+.ch-watch-canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 286%;
+  aspect-ratio: 2 / 3;
+  transform: translate(-50%, -46%);
+  pointer-events: none;
+}
+.ch-watch-dial-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transform: scale(1.16);
+  max-width: none;
+  object-fit: fill;
 }
-.ch-loupe-tag {
-  padding: 4px 8px;
-  border-radius: 4px;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  font: 600 9px/1 var(--ui);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink);
-  white-space: nowrap;
-}
-.ch-ref-plaque {
+.ch-live-hands {
   position: absolute;
-  right: 0;
-  bottom: 6px;
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 10px 14px;
-  border-radius: 8px;
-  background: rgba(241, 234, 223, 0.92);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--line);
-  text-decoration: none;
-  box-shadow: 0 16px 32px -18px rgba(46, 33, 16, 0.35);
-  transition: transform 240ms var(--ease), border-color 220ms;
+  left: calc(var(--dx, 50%) - var(--hd, 34.4%) / 2);
+  top: calc(var(--dy, 46%) - var(--hd, 34.4%) / 3);
+  width: var(--hd, 34.4%);
+  aspect-ratio: 1;
 }
-.ch-ref-plaque:hover {
-  transform: translateY(-3px);
-  border-color: var(--gold);
+.ch-live-hands img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0.5px 1.5px 1.2px rgba(46, 33, 16, 0.55));
 }
-.ch-ref-text {
-  display: grid;
-  gap: 2px;
-}
-.ch-ref-kicker {
-  font: 600 9px/1 var(--ui);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--gold-deep);
-}
-.ch-ref-text strong {
-  font: 500 18px/1.05 var(--display);
-  color: var(--ink);
-}
-.ch-ref-text span:last-child {
-  font-size: 11px;
-  color: var(--muted);
-}
-.ch-ref-cta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.ch-ref-price {
-  font: 700 13px/1 var(--ui);
-  color: var(--ink);
-}
-.ch-ref-arrow {
-  width: 28px;
-  height: 28px;
+.ch-crystal-sheen {
+  position: absolute;
+  inset: 0;
   border-radius: 50%;
-  background: var(--gold);
-  color: var(--ink);
-  display: grid;
-  place-items: center;
-  transition: background-color 200ms, color 200ms;
+  pointer-events: none;
+  background:
+    radial-gradient(65% 55% at 30% 24%, rgba(255, 252, 244, 0.32) 0%, rgba(255, 252, 244, 0.06) 44%, transparent 72%),
+    linear-gradient(122deg, transparent 22%, rgba(255, 252, 244, 0.24) 46%, rgba(241, 234, 223, 0.06) 56%, transparent 76%);
+  background-size: 100% 100%, 240% 240%;
+  animation: ch-sheen 6s ease-in-out infinite;
+  box-shadow: inset 0 2px 6px rgba(255, 252, 244, 0.32), inset 0 -10px 20px rgba(0, 0, 0, 0.28);
 }
-.ch-ref-plaque:hover .ch-ref-arrow {
-  background: var(--ink);
-  color: var(--bg);
+@keyframes ch-sheen {
+  0%, 100% { background-position: 0 0, 120% 120%; }
+  50% { background-position: 0 0, -20% -20%; }
 }
 @media (max-width: 960px) {
   .catalog-hero {
@@ -588,36 +576,20 @@
     padding: clamp(22px, 5vw, 34px);
   }
   .ch-stage {
-    min-height: 260px;
+    min-height: 250px;
   }
 }
 @media (max-width: 540px) {
   .ch-stage {
-    min-height: 230px;
-    padding-bottom: 58px;
-  }
-  .ch-watch-wrap {
-    height: 185px;
+    min-height: 220px;
   }
   .ch-dial-plate {
-    width: 205px;
+    width: 214px;
+    height: 214px;
   }
-  .ch-loupe {
-    left: 0;
-    bottom: 64px;
-  }
-  .ch-loupe-lens {
-    width: 60px;
-    height: 60px;
-  }
-  .ch-loupe-tag {
-    display: none;
-  }
-  .ch-ref-plaque {
-    left: 0;
-    right: 0;
-    bottom: 0;
-    justify-content: space-between;
+  .ch-watch-circle {
+    width: 150px;
+    height: 150px;
   }
 }
 
