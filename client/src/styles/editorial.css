@@ -153,6 +153,8 @@
   flex-direction: column;
   justify-content: flex-end;
   aspect-ratio: 4 / 4.4;
+  min-height: 220px;
+  width: 100%;
   border-radius: 10px;
   overflow: hidden;
   background: var(--card);
@@ -266,6 +268,7 @@
 }
 .p-card-media {
   position: relative;
+  width: 100%;
   aspect-ratio: 4 / 4.3;
   overflow: hidden;
   border-radius: 8px;

@@ -1,13 +1,22 @@
+import { apiUrl } from "./api";
+
 export function formatINR(amount) {
   const num = Number(amount);
   if (!Number.isFinite(num)) return String(amount || "");
   return `₹${Math.round(num).toLocaleString("en-IN")}`;
 }
 
+export function resolveMediaUrl(url) {
+  if (!url) return "";
+  if (/^https?:\/\//i.test(url) || url.startsWith("data:") || url.startsWith("blob:")) return url;
+  if (url.startsWith("/uploads/")) return apiUrl(url);
+  return url;
+}
+
 export function getPrimaryImage(product) {
   if (!product?.images?.length) return "/assets/img/w1_top.webp";
   const primary = product.images.find((im) => im.isPrimary) || product.images[0];
-  return primary?.url || "/assets/img/w1_top.webp";
+  return resolveMediaUrl(primary?.url) || "/assets/img/w1_top.webp";
 }
 
 export function extractYouTubeEmbedUrl(url) {

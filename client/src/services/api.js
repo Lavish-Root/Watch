@@ -1,4 +1,12 @@
+const API_BASE = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
+
 let csrfCache = null;
+
+export function apiUrl(path) {
+  if (!path) return API_BASE;
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${API_BASE}${path.startsWith("/") ? path : `/${path}`}`;
+}
 
 function readCookie(name) {
   const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
@@ -11,7 +19,13 @@ export async function ensureCsrfToken() {
     csrfCache = existing;
     return existing;
   }
-  const res = await fetch("/api/auth/csrf", { credentials: "include" });
+  const res = await fetch(apiUrl("/api/auth/csrf"), { credentials: "include" });
+  const contentType = res.headers.get("content-type") || "";
+  if (!contentType.includes("application/json")) {
+    const err = new Error("Backend API is not connected to this deployment.");
+    err.isBackendUnavailable = true;
+    throw err;
+  }
   const data = await res.json();
   csrfCache = data.csrfToken || readCookie("ms_csrf");
   return csrfCache;
@@ -33,13 +47,21 @@ export async function apiRequest(path, options = {}) {
     body = JSON.stringify(body);
   }
 
-  let res = await fetch(path, {
-    ...options,
-    method,
-    headers,
-    body,
-    credentials: "include",
-  });
+  const target = apiUrl(path);
+  let res;
+  try {
+    res = await fetch(target, {
+      ...options,
+      method,
+      headers,
+      body,
+      credentials: "include",
+    });
+  } catch {
+    const err = new Error("Unable to reach the MS WATCHES API server.");
+    err.isBackendUnavailable = true;
+    throw err;
+  }
 
   // If CSRF token rotated/expired, refresh once and retry
   if (res.status === 403 && isMutating) {
@@ -49,8 +71,16 @@ export async function apiRequest(path, options = {}) {
       csrfCache = null;
       const fresh = await ensureCsrfToken();
       if (fresh) headers.set("X-CSRF-Token", fresh);
-      res = await fetch(path, { ...options, method, headers, body, credentials: "include" });
+      res = await fetch(target, { ...options, method, headers, body, credentials: "include" });
     }
+  }
+
+  const contentType = res.headers.get("content-type") || "";
+  if (!contentType.includes("application/json")) {
+    const err = new Error("Backend API returned a non-JSON response.");
+    err.status = res.status;
+    err.isBackendUnavailable = true;
+    throw err;
   }
 
   const data = await res.json().catch(() => ({}));

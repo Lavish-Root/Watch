@@ -13,10 +13,10 @@ export function ProductCard({ product, onQuickView }) {
   return (
     <motion.article
       className="p-card"
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0.98, y: 10 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="p-card-badges">
         {product.discountPercent > 0 && <span className="badge-discount">{product.discountPercent}% OFF</span>}
@@ -51,7 +51,6 @@ export function ProductCard({ product, onQuickView }) {
           src={primary}
           alt={product.images?.[0]?.alt || product.name}
           className={primary.includes("mens_chronograph") ? "is-framed-photo" : ""}
-          loading="lazy"
           decoding="async"
         />
       </Link>

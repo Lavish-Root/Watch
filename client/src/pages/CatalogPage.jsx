@@ -6,6 +6,7 @@ import { QuickViewModal } from "../components/QuickViewModal";
 import { useSettings } from "../context/SettingsContext";
 import { useDebounce } from "../hooks/useDebounce";
 import { useDocumentSeo } from "../hooks/useDocumentSeo";
+import { queryFallbackProducts } from "../data/catalogFallback";
 import { apiRequest } from "../services/api";
 
 const COLLECTION_TITLES = {
@@ -83,8 +84,25 @@ export function CatalogPage() {
         setProducts(res.products || []);
         setPagination(res.pagination || { page: 1, pages: 1, total: 0 });
       })
-      .catch(() => {
-        if (active) setProducts([]);
+      .catch((err) => {
+        if (!active) return;
+        if (err?.isBackendUnavailable) {
+          const fb = queryFallbackProducts({
+            collection: activeCollection,
+            q: debouncedQ,
+            gender: genderFilter,
+            minPrice: priceRange.min,
+            maxPrice: priceRange.max,
+            inStock: inStockOnly,
+            sort,
+            page,
+            limit: 12,
+          });
+          setProducts(fb.products);
+          setPagination(fb.pagination);
+        } else {
+          setProducts([]);
+        }
       })
       .finally(() => {
         if (active) setLoading(false);

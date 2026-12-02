@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { getFallbackCategories } from "../data/catalogFallback";
 import { apiRequest } from "../services/api";
 
 const DEFAULT_SETTINGS = {
@@ -50,6 +51,8 @@ export function SettingsProvider({ children }) {
     }
     if (categoriesRes.status === "fulfilled" && categoriesRes.value?.categories) {
       setCategories(categoriesRes.value.categories);
+    } else {
+      setCategories((prev) => (prev.length ? prev : getFallbackCategories()));
     }
     if (payRes.status === "fulfilled" && payRes.value) {
       setPaymentConfig(payRes.value);

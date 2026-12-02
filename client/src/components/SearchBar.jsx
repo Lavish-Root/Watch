@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Search, X, ArrowRight } from "lucide-react";
 import { useDebounce } from "../hooks/useDebounce";
+import { autocompleteFallbackProducts } from "../data/catalogFallback";
 import { apiRequest } from "../services/api";
 import { formatINR, getPrimaryImage } from "../services/format";
 
@@ -34,8 +35,10 @@ export function SearchModal({ open, onClose }) {
       .then((res) => {
         if (active) setResults(res.results || []);
       })
-      .catch(() => {
-        if (active) setResults([]);
+      .catch((err) => {
+        if (active) {
+          setResults(err?.isBackendUnavailable ? autocompleteFallbackProducts(debounced.trim()) : []);
+        }
       })
       .finally(() => {
         if (active) setLoading(false);

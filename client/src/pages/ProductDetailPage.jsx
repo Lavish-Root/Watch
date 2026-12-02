@@ -18,8 +18,9 @@ import { ProductCard } from "../components/ProductCard";
 import { useCart } from "../context/CartContext";
 import { useSettings } from "../context/SettingsContext";
 import { useDocumentSeo } from "../hooks/useDocumentSeo";
+import { getFallbackProductBySlug } from "../data/catalogFallback";
 import { apiRequest } from "../services/api";
-import { formatINR, getPrimaryImage } from "../services/format";
+import { formatINR, getPrimaryImage, resolveMediaUrl } from "../services/format";
 
 export function ProductDetailPage() {
   const { slug } = useParams();
@@ -53,7 +54,18 @@ export function ProductDetailPage() {
         recordRecentlyViewed(res.product);
       })
       .catch((err) => {
-        if (active) setError(err.message || "Timepiece not found.");
+        if (!active) return;
+        if (err?.isBackendUnavailable) {
+          const fb = getFallbackProductBySlug(slug);
+          if (fb?.product) {
+            setProduct(fb.product);
+            setRelated(fb.related || []);
+            setSelectedVariant(fb.product.variants?.[0]?.name || "");
+            recordRecentlyViewed(fb.product);
+            return;
+          }
+        }
+        setError(err.message || "Timepiece not found.");
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -151,7 +163,7 @@ export function ProductDetailPage() {
                 onClick={() => setActiveImageIdx(idx)}
                 aria-label={`View angle ${idx + 1}`}
               >
-                <img src={im.url} alt={im.alt || `${product.name} view ${idx + 1}`} />
+                <img src={resolveMediaUrl(im.url)} alt={im.alt || `${product.name} view ${idx + 1}`} />
               </button>
             ))}
           </div>
@@ -166,7 +178,7 @@ export function ProductDetailPage() {
             >
               <Heart size={16} fill={saved ? "currentColor" : "none"} />
             </button>
-            <img src={currentImg.url} alt={currentImg.alt || product.name} />
+            <img src={resolveMediaUrl(currentImg.url)} alt={currentImg.alt || product.name} />
           </div>
         </div>
 

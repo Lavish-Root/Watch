@@ -8,6 +8,7 @@ import { EditorialShowcase } from "../components/EditorialShowcase";
 import { DollyVisitSection } from "../components/DollyVisitSection";
 import { useSettings } from "../context/SettingsContext";
 import { useDocumentSeo } from "../hooks/useDocumentSeo";
+import { FALLBACK_PRODUCTS } from "../data/catalogFallback";
 import { apiRequest } from "../services/api";
 
 const FEATURED_COLLECTIONS = [
@@ -86,7 +87,9 @@ export function HomePage() {
       .then((res) => {
         if (active) setProducts(res.products || []);
       })
-      .catch(() => {})
+      .catch((err) => {
+        if (active && err?.isBackendUnavailable) setProducts(FALLBACK_PRODUCTS);
+      })
       .finally(() => {
         if (active) setLoading(false);
       });

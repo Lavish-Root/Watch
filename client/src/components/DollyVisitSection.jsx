@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Camera, MapPin, Play, Sparkles, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { useSettings } from "../context/SettingsContext";
-import { extractYouTubeEmbedUrl } from "../services/format";
+import { extractYouTubeEmbedUrl, resolveMediaUrl } from "../services/format";
 
 export function DollyVisitSection() {
   const { settings } = useSettings();
@@ -13,17 +13,18 @@ export function DollyVisitSection() {
   if (visit && visit.enabled === false) return null;
 
   const embedUrl = extractYouTubeEmbedUrl(visit?.youtubeUrl);
-  const hasPhoto = Boolean(visit?.imageUrl?.trim());
+  const resolvedPhotoUrl = resolveMediaUrl(visit?.imageUrl?.trim());
+  const hasPhoto = Boolean(resolvedPhotoUrl);
 
   return (
     <section className="dolly-section section-pad" aria-labelledby="seen-at-ms-heading">
       <div className="container">
         <motion.div
           className="dolly-card"
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0.98, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="dolly-media">
             {embedUrl ? (
@@ -35,7 +36,7 @@ export function DollyVisitSection() {
                 loading="lazy"
               />
             ) : hasPhoto ? (
-              <img src={visit.imageUrl} alt={visit.imageAlt || "Boutique visit at MS WATCHES"} loading="lazy" />
+              <img src={resolvedPhotoUrl} alt={visit.imageAlt || "Boutique visit at MS WATCHES"} loading="lazy" />
             ) : (
               <div className="dolly-placeholder">
                 <div className="dolly-placeholder-inner">

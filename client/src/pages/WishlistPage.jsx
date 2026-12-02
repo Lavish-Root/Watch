@@ -4,6 +4,7 @@ import { ProductCard } from "../components/ProductCard";
 import { QuickViewModal } from "../components/QuickViewModal";
 import { useCart } from "../context/CartContext";
 import { useDocumentSeo } from "../hooks/useDocumentSeo";
+import { FALLBACK_PRODUCTS } from "../data/catalogFallback";
 import { apiRequest } from "../services/api";
 
 export function WishlistPage() {
@@ -26,7 +27,11 @@ export function WishlistPage() {
         const all = res.products || [];
         setProducts(all.filter((p) => wishlistIds.includes(String(p._id))));
       })
-      .catch(() => {})
+      .catch((err) => {
+        if (active && err?.isBackendUnavailable) {
+          setProducts(FALLBACK_PRODUCTS.filter((p) => wishlistIds.includes(String(p._id))));
+        }
+      })
       .finally(() => {
         if (active) setLoading(false);
       });
