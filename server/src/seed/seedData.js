@@ -359,9 +359,9 @@ export const seedSettings = {
     subtitle: "Notable guests & YouTube personality Dolly Chai Wala at the MS WATCHES boutique",
     story:
       "Collectors, stylists, and guests — including famous YouTube personality Dolly Chai Wala — have visited the MS WATCHES boutique to explore our curated men's and women's timepieces up close. Authorized store-visit photography and official YouTube video links can be uploaded directly via the Admin CMS.",
-    imageUrl: "",
+    imageUrl: "/assets/img/dolly_visit.webp",
     imagePublicId: "",
-    imageAlt: "MS WATCHES store visit editorial showcase",
+    imageAlt: "Dolly Chai Wala visiting the MS WATCHES boutique with a signature watch presentation box",
     youtubeUrl: "",
     visitDate: "Boutique Visit Feature",
   },

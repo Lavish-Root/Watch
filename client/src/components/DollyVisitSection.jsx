@@ -26,7 +26,7 @@ export function DollyVisitSection() {
           viewport={{ once: true, amount: 0.08 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className="dolly-media">
+          <div className={`dolly-media${embedUrl ? " is-video" : ""}`}>
             {embedUrl ? (
               <iframe
                 src={embedUrl}
@@ -36,7 +36,7 @@ export function DollyVisitSection() {
                 loading="lazy"
               />
             ) : hasPhoto ? (
-              <img src={resolvedPhotoUrl} alt={visit.imageAlt || "Boutique visit at MS WATCHES"} loading="lazy" />
+              <img src={resolvedPhotoUrl} alt={visit.imageAlt || "Boutique visit at MS WATCHES"} decoding="async" />
             ) : (
               <div className="dolly-placeholder">
                 <div className="dolly-placeholder-inner">
@@ -115,9 +115,9 @@ export function DollyVisitSection() {
               <div style={{ display: "grid", gap: 14 }}>
                 {hasPhoto && (
                   <img
-                    src={visit.imageUrl}
+                    src={resolvedPhotoUrl}
                     alt={visit.imageAlt || "MS WATCHES visit"}
-                    style={{ maxHeight: 360, width: "100%", objectFit: "cover", borderRadius: 8 }}
+                    style={{ maxHeight: 460, width: "100%", objectFit: "contain", background: "var(--bg-deep)", borderRadius: 8 }}
                   />
                 )}
                 <p style={{ color: "var(--muted)", fontSize: 14.5 }}>

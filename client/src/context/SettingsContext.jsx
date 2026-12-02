@@ -20,8 +20,8 @@ const DEFAULT_SETTINGS = {
     subtitle: "Notable guests & YouTube personality Dolly Chai Wala at the MS WATCHES boutique",
     story:
       "Collectors, stylists, and notable guests — including YouTube personality Dolly Chai Wala — have visited the MS WATCHES boutique to explore our curated men's and women's timepieces up close.",
-    imageUrl: "",
-    imageAlt: "MS WATCHES store visit",
+    imageUrl: "/assets/img/dolly_visit.webp",
+    imageAlt: "Dolly Chai Wala visiting the MS WATCHES boutique with a signature watch presentation box",
     youtubeUrl: "",
     visitDate: "Boutique Visit Feature",
   },
@@ -47,7 +47,16 @@ export function SettingsProvider({ children }) {
       apiRequest("/api/payments/config"),
     ]);
     if (settingsRes.status === "fulfilled" && settingsRes.value?.settings) {
-      setSettings((prev) => ({ ...prev, ...settingsRes.value.settings }));
+      const live = settingsRes.value.settings;
+      setSettings((prev) => ({
+        ...prev,
+        ...live,
+        dollyVisit: {
+          ...prev.dollyVisit,
+          ...live.dollyVisit,
+          imageUrl: live.dollyVisit?.imageUrl || prev.dollyVisit?.imageUrl || "",
+        },
+      }));
     }
     if (categoriesRes.status === "fulfilled" && categoriesRes.value?.categories) {
       setCategories(categoriesRes.value.categories);
