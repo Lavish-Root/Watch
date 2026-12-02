@@ -309,27 +309,6 @@ export function HeroStage({ liveProducts = [] }) {
 
       gsap.set(flyer, { transformOrigin: `${ring.top.x}% ${ring.top.y}%` });
       gsap.set(shadowImg, { xPercent: 2, yPercent: 2.6 });
-      gsap.set(coll, { autoAlpha: 1 });
-      gsap.set([".col-copy", "[data-col-tags]", "[data-col-hint]"], { autoAlpha: 0, x: 60 });
-      gsap.set("[data-col-watches]", { autoAlpha: 0 });
-      gsap.set("[data-cushion-base]", { y: "90vh", autoAlpha: 0 });
-      gsap.set("[data-hero-tags]", { autoAlpha: 0, y: -10 });
-
-      const target = () => {
-        const s = stage.getBoundingClientRect();
-        const r = slot.getBoundingClientRect();
-        const fx = flyer.offsetLeft;
-        const fy = flyer.offsetTop;
-        const fw = flyer.offsetWidth;
-        const fh = flyer.offsetHeight;
-        const sx = fx + (ring.top.x / 100) * fw;
-        const sy = fy + (ring.top.y / 100) * fh;
-        const sd = (ring.top.d / 100) * fw;
-        const tx = r.left - s.left + (ring.cushion.x / 100) * r.width;
-        const ty = r.top - s.top + (ring.cushion.y / 100) * r.height;
-        const td = (ring.cushion.d / 100) * r.width;
-        return { x: tx - sx, y: ty - sy, scale: td / sd };
-      };
 
       const lines = stage.querySelectorAll(".hero-type .w > span");
       gsap
@@ -379,6 +358,22 @@ export function HeroStage({ liveProducts = [] }) {
       const M = MACRO_CALLOUTS.map((m) => ({ ...m, ...GEO.w1.points[m.at] }));
       const navh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--navh")) || 66;
       let phoneNow = false;
+
+      const target = () => {
+        const s = stage.getBoundingClientRect();
+        const r = slot.getBoundingClientRect();
+        const fx = flyer.offsetLeft;
+        const fy = flyer.offsetTop;
+        const fw = flyer.offsetWidth;
+        const fh = flyer.offsetHeight;
+        const sx = fx + (ring.top.x / 100) * fw;
+        const sy = fy + (ring.top.y / 100) * fh;
+        const sd = (ring.top.d / 100) * fw;
+        const tx = r.left - s.left + (ring.cushion.x / 100) * r.width;
+        const ty = r.top - s.top + (ring.cushion.y / 100) * r.height;
+        const td = (ring.cushion.d / 100) * r.width;
+        return { x: tx - sx, y: ty - sy, scale: td / sd };
+      };
 
       const slotGeo = () => {
         const s0 = stage.getBoundingClientRect();
@@ -468,20 +463,55 @@ export function HeroStage({ liveProducts = [] }) {
       };
 
       const mm = gsap.matchMedia();
+
+      // Mobile (< 768px): disable ScrollTrigger scroll-pinning while keeping swipe showcase active
+      mm.add("(max-width: 767px)", () => {
+        phoneNow = true;
+        stage.dataset.phase = "hero";
+        coll.classList.add("is-live");
+        loadCushions();
+        gsap.set([coll, ".col-copy", "[data-col-tags]", "[data-col-hint]", "[data-col-watches]", "[data-hero-tags]"], {
+          autoAlpha: 1,
+          x: 0,
+          y: 0,
+        });
+        gsap.set("[data-cushion-base]", { autoAlpha: 0 });
+        ringRef.current.spread = 1;
+        drawRing();
+
+        commitRingRef.current = () => {
+          const T = Math.round(ringRef.current.p + ringRef.current.off);
+          ringRef.current.p = ((T % N) + N) % N;
+          ringRef.current.off = 0;
+          drawRing();
+        };
+
+        return () => {
+          coll.classList.remove("is-live");
+          topbar?.classList.remove("on-dark");
+        };
+      });
+
+      // Tablet & Laptop/Desktop (>= 768px): preserve full GSAP ScrollTrigger scroll choreography
       mm.add(
         {
           desk: "(min-width: 1200px)",
           tab: "(min-width: 768px) and (max-width: 1199px)",
-          phone: "(max-width: 767px)",
-          stacked: "(max-width: 899px), (max-width: 1199px) and (orientation: portrait)",
+          stacked:
+            "(min-width: 768px) and (max-width: 899px), (min-width: 768px) and (max-width: 1199px) and (orientation: portrait)",
         },
         (mCtx) => {
-          const { phone, tab, stacked } = mCtx.conditions;
-          phoneNow = phone;
+          const { tab, stacked } = mCtx.conditions;
+          phoneNow = false;
           placeBox();
           placeZoom();
-          const per = phone ? 56 : tab ? 64 : 72;
-          const cardFrom = (side) => ({ x: `${side * (phone ? 55 : 60)}vw`, rotation: side * 18, autoAlpha: 0 });
+          const per = tab ? 64 : 72;
+          const cardFrom = (side) => ({ x: `${side * 60}vw`, rotation: side * 18, autoAlpha: 0 });
+          gsap.set(coll, { autoAlpha: 1 });
+          gsap.set([".col-copy", "[data-col-tags]", "[data-col-hint]"], { autoAlpha: 0, x: 60 });
+          gsap.set("[data-col-watches]", { autoAlpha: 0 });
+          gsap.set("[data-cushion-base]", { y: "90vh", autoAlpha: 0 });
+          gsap.set("[data-hero-tags]", { autoAlpha: 0, y: -10 });
           gsap.set(slot, { transformOrigin: `${ring.cushion.x}% ${ring.cushion.y}%` });
           gsap.set([".zoom-label", ".zoom-dot", ".zoom-list li"], { autoAlpha: 0 });
           gsap.set(boxc, { autoAlpha: 0 });
@@ -1063,7 +1093,22 @@ export function HeroStage({ liveProducts = [] }) {
             >
               <X size={20} />
             </button>
-            <div className="look-media" ref={lookMediaRef}>
+            <div
+              className="look-media"
+              ref={lookMediaRef}
+              onPointerDown={(e) => {
+                e.currentTarget.dataset.swipeX = String(e.clientX);
+              }}
+              onPointerUp={(e) => {
+                const startX = Number(e.currentTarget.dataset.swipeX);
+                delete e.currentTarget.dataset.swipeX;
+                if (!Number.isFinite(startX)) return;
+                const dx = e.clientX - startX;
+                if (Math.abs(dx) > 40) {
+                  setLookIndex((i) => (i + (dx < 0 ? 1 : -1) + stageWatches.length) % stageWatches.length);
+                }
+              }}
+            >
               <img
                 ref={lookImgRef}
                 src={imgUrl(`${lookWatch.geometryKey}_top`)}

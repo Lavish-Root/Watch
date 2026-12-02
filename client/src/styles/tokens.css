@@ -465,31 +465,35 @@ input, select, textarea { font: inherit; color: var(--ink); }
   .hide-xs { display: none !important; }
   .logo { font-size: 15px; gap: 8px; letter-spacing: 0.2em; margin-right: -0.2em; }
   .logo .mark { width: 10px; }
+  .stage { height: auto; min-height: 0; overflow: visible; }
+  .stage-bg { height: 100svh; bottom: auto; }
+  .guilloche { top: 54svh; }
+  .hero { position: relative; height: 100svh; min-height: 540px; overflow: hidden; }
   .hero::after { inset: calc(var(--top) + 6px) 8px 8px; }
   .hero-type { --gap: 14.5svh; font-size: min(14.5vw, 10svh); padding: 8svh 3vw 0; gap: 34svh; }
-  .flyer { --wh: 100svh; top: calc(54% - var(--wh) * var(--fy, 0.46)); }
-  .plate { width: 30vw; padding: 5px 5px 0; }
-  .plate figcaption { font-size: 8.5px; padding: 6px 1px 7px; }
-  .plate figcaption b { font-size: 14px; }
-  .pl-a { left: 3vw; top: calc(var(--top) + 84px); }
-  .pl-b { right: 3vw; top: auto; bottom: 112px; }
+  .flyer { --wh: 96svh; top: calc(54svh - var(--wh) * var(--fy, 0.46)); }
+  .plate, .dark, .zoom-ui, .say, .say-watch, .boxc { display: none; }
   .hero-words { display: none; }
   .hero-tags { inset: calc(var(--top) + 12px) 10px auto; height: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
   .hero-tags .tag { position: static; font-size: 9px; min-height: 24px; padding: 0 9px; letter-spacing: 0.12em; }
   .hero-ctas { bottom: 14px; width: calc(100% - 24px); justify-content: center; gap: 8px; }
   .hero-ctas .btn { min-height: 38px; padding: 0 12px; font-size: 10px; }
+  .collection {
+    position: relative; inset: auto; z-index: 4; pointer-events: auto;
+    grid-template-columns: 1fr; grid-template-rows: auto auto; align-items: start; gap: 16px;
+    padding: 34px var(--gut) 40px; border-top: 1px solid var(--line); background: var(--bg);
+  }
+  .col-stage { overflow: hidden; padding-block: 6px; }
+  .col-slot { width: min(80vw, 320px); height: auto; max-height: none; aspect-ratio: 1; margin-top: 0; }
+  .col-tags { position: static; justify-content: center; margin-top: 10px; }
+  .col-hint { position: static; text-align: center; margin-top: 6px; }
+  .col-nav { display: flex; }
   .card { flex-basis: 76vw; flex-direction: row; align-items: center; padding: 10px; gap: 12px; }
   .card-pick { flex-direction: row; align-items: center; gap: 12px; flex: 1; min-width: 0; }
   .card-img { width: 76px; flex: none; }
   .card-name { font-size: 19px; }
   .card .btn { width: auto; min-height: 40px; padding: 0 14px; flex: none; }
   .card .btn .long { display: none; }
-  .st-type { font-size: 12.6vw; line-height: 1.02; }
-  .st-br { display: block; }
-  .st-box { width: 1.3em; height: 1.3em; margin: -0.2em 0.06em 0; vertical-align: -0.12em; }
-  .st-img { height: 0.8em; width: 1.3em; vertical-align: -0.02em; }
-  .say { align-content: start; padding-top: calc(var(--top) + 10svh); }
-  .say-watch { height: 40svh; right: -18vw; bottom: -17svh; }
   .atelier-grid { grid-template-columns: 1fr; gap: 28px; }
   .atelier-grid figure { aspect-ratio: 4 / 3; }
   .drawer-panel {
