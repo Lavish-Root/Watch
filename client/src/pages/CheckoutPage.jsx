@@ -32,8 +32,8 @@ export function CheckoutPage() {
   const location = useLocation();
 
   useDocumentSeo({
-    title: "Checkout · MS WATCHES",
-    description: "Complete your MS WATCHES order with insured boutique delivery.",
+    title: "Checkout · Minutes2Style",
+    description: "Complete your Minutes2Style order with insured boutique delivery.",
     canonicalPath: "/checkout",
   });
 
@@ -162,7 +162,7 @@ export function CheckoutPage() {
         key: orderSession.keyId,
         amount: orderSession.amount,
         currency: orderSession.currency,
-        name: "MS WATCHES",
+        name: "Minutes2Style",
         description: `Order ${orderSession.orderNumber}`,
         order_id: orderSession.razorpayOrderId,
         prefill: { name: customer.name, email: customer.email, contact: customer.phone },
@@ -218,7 +218,7 @@ export function CheckoutPage() {
     <div className="page-shell container">
       <div className="section-head">
         <div>
-          <p className="eyebrow">MS WATCHES · Private Checkout</p>
+          <p className="eyebrow">Minutes2Style · Private Checkout</p>
           <h1 className="display-title">Checkout</h1>
         </div>
       </div>

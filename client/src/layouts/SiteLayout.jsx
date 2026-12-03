@@ -111,9 +111,9 @@ export function SiteLayout() {
             </nav>
           </div>
 
-          <Link className="logo" to="/" aria-label="MS WATCHES home">
+          <Link className="logo" to="/" aria-label="Minutes2Style home">
             {MARK_SVG}
-            <span>{settings?.brandName || "MS WATCHES"}</span>
+            <span>{settings?.brandName || "Minutes2Style"}</span>
           </Link>
 
           <div className="nav-right">
@@ -182,7 +182,7 @@ export function SiteLayout() {
           <div>
             <Link className="logo" to="/">
               {MARK_SVG}
-              <span>{settings?.brandName || "MS WATCHES"}</span>
+              <span>{settings?.brandName || "Minutes2Style"}</span>
             </Link>
             <p className="footer-line">
               Timepieces curated for men and women — timeless design, dramatic craftsmanship, and insured delivery.
@@ -263,7 +263,7 @@ export function SiteLayout() {
 
         <div className="footer-bottom">
           <span>
-            &copy; {new Date().getFullYear()} {settings?.brandName || "MS WATCHES"}. All rights reserved.
+            &copy; {new Date().getFullYear()} {settings?.brandName || "Minutes2Style"}. All rights reserved.
           </span>
           <span>Insured Delivery · 30-Day Unworn Returns · Authentic Boutique Guarantee</span>
         </div>

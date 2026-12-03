@@ -14,8 +14,8 @@ export function WishlistPage() {
   const [quickProduct, setQuickProduct] = useState(null);
 
   useDocumentSeo({
-    title: "Saved Wishlist · MS WATCHES",
-    description: "Your saved luxury timepieces from MS WATCHES.",
+    title: "Saved Wishlist · Minutes2Style",
+    description: "Your saved luxury timepieces from Minutes2Style.",
     canonicalPath: "/wishlist",
   });
 
@@ -58,7 +58,7 @@ export function WishlistPage() {
         <div className="panel-box empty-panel">
           <h2 style={{ fontFamily: "var(--display)", fontSize: 32, fontWeight: 300 }}>Your wishlist is empty</h2>
           <p style={{ color: "var(--muted)" }}>
-            Tap the heart icon on any MS WATCHES timepiece to compare favourites here.
+            Tap the heart icon on any Minutes2Style timepiece to compare favourites here.
           </p>
           <div>
             <Link to="/collections" className="btn btn-dark">

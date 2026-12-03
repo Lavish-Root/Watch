@@ -16,8 +16,8 @@ export function AccountPage() {
   const [busy, setBusy] = useState(false);
 
   useDocumentSeo({
-    title: "Client Account · MS WATCHES",
-    description: "Sign in or create your MS WATCHES client profile.",
+    title: "Client Account · Minutes2Style",
+    description: "Sign in or create your Minutes2Style client profile.",
     canonicalPath: "/account",
   });
 
@@ -32,7 +32,7 @@ export function AccountPage() {
         if (loggedUser.role === "admin") navigate("/admin");
       } else {
         const created = await register(form);
-        showToast(`Welcome to MS WATCHES, ${created.name}.`);
+        showToast(`Welcome to Minutes2Style, ${created.name}.`);
       }
     } catch (err) {
       setError(err.message || "Authentication failed.");
@@ -79,7 +79,7 @@ export function AccountPage() {
   return (
     <div className="page-shell container">
       <div className="panel-box" style={{ maxWidth: 480, marginInline: "auto" }}>
-        <p className="eyebrow">MS WATCHES · Client Circle</p>
+        <p className="eyebrow">Minutes2Style · Client Circle</p>
         <h1 className="display-title" style={{ fontSize: 42 }}>
           {mode === "login" ? "Sign In" : "Create Account"}
         </h1>

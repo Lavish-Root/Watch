@@ -7,10 +7,10 @@ async function start() {
     await connectDB();
     console.log("Connected to MongoDB:", env.mongoUri);
     app.listen(env.port, () => {
-      console.log(`MS WATCHES API listening on http://localhost:${env.port}`);
+      console.log(`Minutes2Style API listening on http://localhost:${env.port}`);
     });
   } catch (err) {
-    console.error("Failed to start MS WATCHES server:", err);
+    console.error("Failed to start Minutes2Style server:", err);
     process.exit(1);
   }
 }

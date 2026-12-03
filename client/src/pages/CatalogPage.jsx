@@ -10,13 +10,13 @@ import { queryFallbackProducts } from "../data/catalogFallback";
 import { apiRequest } from "../services/api";
 
 const COLLECTION_TITLES = {
-  all: { title: "Our Collection", sub: "Discover luxury. Wear elegance. Men's and women's timepieces from MS WATCHES." },
+  all: { title: "Our Collection", sub: "Discover luxury. Wear elegance. Men's and women's timepieces from Minutes2Style." },
   mens: { title: "Men's Watches", sub: "Architectural cases, open-worked calibres, and tri-compax chronographs." },
   womens: { title: "Women's Watches", sub: "Refined 38–39 mm dress proportions in fired enamel and sunray finishes." },
   "new-arrivals": { title: "New Arrivals", sub: "Latest editions arriving directly from our horological bench." },
   "best-sellers": { title: "Best Sellers", sub: "Collector favourites sought after for balance and timeless poise." },
-  featured: { title: "Luxury Collection", sub: "Signature references curated by MS WATCHES." },
-  sale: { title: "Boutique Sale", sub: "Privileged pricing on select curated MS WATCHES references." },
+  featured: { title: "Luxury Collection", sub: "Signature references curated by Minutes2Style." },
+  sale: { title: "Boutique Sale", sub: "Privileged pricing on select curated Minutes2Style references." },
 };
 
 export function CatalogPage() {
@@ -47,11 +47,11 @@ export function CatalogPage() {
     title: categories.find((c) => c.slug === activeCollection)?.name || "Collection",
     sub:
       categories.find((c) => c.slug === activeCollection)?.description ||
-      "Explore curated luxury watches from MS WATCHES.",
+      "Explore curated luxury watches from Minutes2Style.",
   };
 
   useDocumentSeo({
-    title: `${meta.title} · MS WATCHES`,
+    title: `${meta.title} · Minutes2Style`,
     description: meta.sub,
     canonicalPath: slug ? `/collections/${slug}` : "/collections",
   });
@@ -136,7 +136,7 @@ export function CatalogPage() {
       {/* Dark Macro Hero Banner */}
       <div className="catalog-hero">
         <div>
-          <p className="eyebrow">MS WATCHES · Curated Shop</p>
+          <p className="eyebrow">Minutes2Style · Curated Shop</p>
           <h1 className="display-title" style={{ marginTop: 8 }}>
             {meta.title}
           </h1>

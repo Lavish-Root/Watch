@@ -57,7 +57,7 @@ export function ProductCard({ product, onQuickView }) {
 
       <div className="p-card-body">
         <span className="p-card-kicker">
-          {product.brand || "MS WATCHES"} ·{" "}
+          {product.brand || "Minutes2Style"} ·{" "}
           {product.gender === "mens" ? "Men's" : product.gender === "womens" ? "Women's" : "Unisex"}
         </span>
         <Link to={`/products/${product.slug}`} className="p-card-title">

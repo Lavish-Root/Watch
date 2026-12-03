@@ -16,6 +16,6 @@ export const subscribe = asyncHandler(async (req, res) => {
   );
   res.status(201).json({
     subscribed: true,
-    message: "You are on the MS WATCHES private release list.",
+    message: "You are on the Minutes2Style private release list.",
   });
 });

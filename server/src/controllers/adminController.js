@@ -16,7 +16,7 @@ const productInputSchema = z.object({
   name: z.string().trim().min(2).max(140),
   slug: z.string().trim().optional().default(""),
   sku: z.string().trim().min(2).max(40).optional(),
-  brand: z.string().trim().max(80).optional().default("MS WATCHES"),
+  brand: z.string().trim().max(80).optional().default("Minutes2Style"),
   gender: z.enum(["mens", "womens", "unisex"]),
   collections: z.array(z.string().trim().toLowerCase()).optional().default([]),
   tagline: z.string().trim().max(120).optional().default(""),

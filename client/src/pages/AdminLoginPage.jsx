@@ -17,8 +17,8 @@ export function AdminLoginPage() {
   const [busy, setBusy] = useState(false);
 
   useDocumentSeo({
-    title: "Admin CMS Login · MS WATCHES",
-    description: "Protected boutique administration login for MS WATCHES.",
+    title: "Admin CMS Login · Minutes2Style",
+    description: "Protected boutique administration login for Minutes2Style.",
     canonicalPath: "/admin/login",
   });
 
@@ -33,7 +33,7 @@ export function AdminLoginPage() {
         setError("This account does not have administrator privileges.");
         return;
       }
-      showToast("Authenticated as MS WATCHES Administrator.");
+      showToast("Authenticated as Minutes2Style Administrator.");
       navigate(location.state?.from || "/admin", { replace: true });
     } catch (err) {
       setError(err.message || "Invalid credentials.");
@@ -45,7 +45,7 @@ export function AdminLoginPage() {
   return (
     <div className="page-shell container" style={{ display: "grid", placeItems: "center" }}>
       <div className="panel-box" style={{ width: "min(460px, 100%)" }}>
-        <p className="eyebrow">MS WATCHES · Restricted</p>
+        <p className="eyebrow">Minutes2Style · Restricted</p>
         <h1 className="display-title" style={{ fontSize: 40 }}>
           Boutique CMS Login
         </h1>
@@ -86,7 +86,7 @@ export function AdminLoginPage() {
         </form>
 
         <Link to="/" style={{ fontSize: 12.5, color: "var(--muted)" }}>
-          &larr; Return to MS WATCHES Storefront
+          &larr; Return to Minutes2Style Storefront
         </Link>
       </div>
     </div>

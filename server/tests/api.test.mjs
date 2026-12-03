@@ -79,7 +79,7 @@ async function run() {
     // 1. Health & Public Catalog
     const health = await req(baseUrl, jar, "GET", "/api/health");
     assert.equal(health.status, 200);
-    assert.equal(health.data.brand, "MS WATCHES");
+    assert.equal(health.data.brand, "Minutes2Style");
 
     const catalog = await req(baseUrl, jar, "GET", "/api/products?limit=20");
     assert.equal(catalog.status, 200);
@@ -91,7 +91,7 @@ async function run() {
 
     const detail = await req(baseUrl, jar, "GET", "/api/products/calibre-ouvert-rose-gold");
     assert.equal(detail.status, 200);
-    assert.equal(detail.data.product.brand, "MS WATCHES");
+    assert.equal(detail.data.product.brand, "Minutes2Style");
 
     // 2. SEO & Payment Config
     const robots = await req(baseUrl, jar, "GET", "/robots.txt");

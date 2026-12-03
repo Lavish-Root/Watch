@@ -26,7 +26,7 @@ const EMPTY_PRODUCT = {
   name: "",
   slug: "",
   sku: "",
-  brand: "MS WATCHES",
+  brand: "Minutes2Style",
   gender: "mens",
   collections: ["mens"],
   tagline: "",
@@ -52,7 +52,7 @@ export function AdminDashboardPage() {
   const navigate = useNavigate();
 
   useDocumentSeo({
-    title: "Admin CMS Dashboard · MS WATCHES",
+    title: "Admin CMS Dashboard · Minutes2Style",
     description: "Manage watches, pricing, discounts, orders, and boutique settings.",
     canonicalPath: "/admin",
   });
@@ -107,7 +107,7 @@ export function AdminDashboardPage() {
       const uploaded = (res.images || []).map((im, idx) => ({
         url: im.url,
         publicId: im.publicId,
-        alt: editingProduct?.name || "MS WATCHES timepiece",
+        alt: editingProduct?.name || "Minutes2Style timepiece",
         isPrimary: (editingProduct?.images?.length || 0) === 0 && idx === 0,
       }));
       setEditingProduct((prev) => ({
@@ -233,7 +233,7 @@ export function AdminDashboardPage() {
     <div className="admin-shell">
       <aside className="admin-sidebar">
         <div>
-          <p className="eyebrow" style={{ color: "var(--gold-light)" }}>MS WATCHES</p>
+          <p className="eyebrow" style={{ color: "var(--gold-light)" }}>Minutes2Style</p>
           <h1 style={{ fontFamily: "var(--display)", fontSize: 28, fontWeight: 400, marginTop: 4 }}>
             Boutique CMS
           </h1>
@@ -722,7 +722,7 @@ export function AdminDashboardPage() {
               </div>
 
               <div className="panel-box">
-                <h3 style={{ fontFamily: "var(--display)", fontSize: 26 }}>Seen at MS WATCHES (Dolly Chai Wala)</h3>
+                <h3 style={{ fontFamily: "var(--display)", fontSize: 26 }}>Seen at Minutes2Style (Dolly Chai Wala)</h3>
                 <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14 }}>
                   <input
                     type="checkbox"

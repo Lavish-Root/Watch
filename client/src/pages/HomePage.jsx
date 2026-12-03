@@ -70,7 +70,7 @@ export function HomePage() {
     () => ({
       "@context": "https://schema.org",
       "@type": "Store",
-      name: settings?.brandName || "MS WATCHES",
+      name: settings?.brandName || "Minutes2Style",
       description: settings?.seo?.defaultDescription,
       url: typeof window !== "undefined" ? window.location.origin : "",
       email: settings?.supportEmail,
@@ -79,7 +79,7 @@ export function HomePage() {
   );
 
   useDocumentSeo({
-    title: settings?.seo?.defaultTitle || "MS WATCHES · Timeless Elegance on Your Wrist",
+    title: settings?.seo?.defaultTitle || "Minutes2Style · Timeless Elegance on Your Wrist",
     description: settings?.seo?.defaultDescription,
     canonicalPath: "/",
     ogImage: settings?.seo?.ogImage || "/assets/poster.webp",
@@ -180,7 +180,7 @@ export function HomePage() {
       <div ref={homeRef}>
 
       {/* Boutique Highlights Metrics Strip */}
-      <section className="metrics-bar" aria-label="MS WATCHES highlights">
+      <section className="metrics-bar" aria-label="Minutes2Style highlights">
         <div className="metrics-inner">
           <div className="metric-item">
             <strong>10K+</strong>
@@ -206,7 +206,7 @@ export function HomePage() {
       <section className="section-pad silk-surface" aria-labelledby="featured-cols-heading">
         <div className="container">
           <div style={{ textAlign: "center", marginBottom: 34 }}>
-            <p className="eyebrow">MS WATCHES · Boutique Directory</p>
+            <p className="eyebrow">Minutes2Style · Boutique Directory</p>
             <h2 id="featured-cols-heading" className="display-title" style={{ marginTop: 6 }}>
               Explore Our Collections
             </h2>
@@ -309,7 +309,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Seen at MS WATCHES — Dolly Chai Wala */}
+      {/* Seen at Minutes2Style — Dolly Chai Wala */}
       <DollyVisitSection />
 
       {/* Editorial Lookbook Campaign */}
@@ -344,11 +344,11 @@ export function HomePage() {
         </ol>
       </section>
 
-      {/* Why Choose MS WATCHES? */}
-      <section className="trust" aria-label="Why Choose MS WATCHES">
+      {/* Why Choose Minutes2Style? */}
+      <section className="trust" aria-label="Why Choose Minutes2Style">
         <div className="container" style={{ marginBottom: 24, textAlign: "center" }}>
           <h2 style={{ fontFamily: "var(--display)", fontSize: "clamp(28px, 3.2vw, 40px)", fontWeight: 400 }}>
-            Why Choose MS WATCHES?
+            Why Choose Minutes2Style?
           </h2>
         </div>
         <ul>

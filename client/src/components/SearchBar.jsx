@@ -58,7 +58,7 @@ export function SearchModal({ open, onClose }) {
   };
 
   return (
-    <div className="search-overlay" role="dialog" aria-modal="true" aria-label="Search MS WATCHES" onClick={onClose}>
+    <div className="search-overlay" role="dialog" aria-modal="true" aria-label="Search Minutes2Style" onClick={onClose}>
       <div className="search-dialog" onClick={(e) => e.stopPropagation()}>
         <form className="search-input-row" onSubmit={submit}>
           <Search size={20} strokeWidth={1.5} />

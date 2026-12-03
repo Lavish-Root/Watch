@@ -34,7 +34,7 @@ const productSchema = new mongoose.Schema(
     slug: { type: String, required: true, unique: true, lowercase: true, trim: true, index: true },
     sku: { type: String, required: true, unique: true, uppercase: true, trim: true },
     name: { type: String, required: true, trim: true, maxlength: 140 },
-    brand: { type: String, default: "MS WATCHES", trim: true },
+    brand: { type: String, default: "Minutes2Style", trim: true },
     gender: { type: String, enum: ["mens", "womens", "unisex"], required: true, index: true },
     collections: { type: [String], default: [], index: true },
     tagline: { type: String, default: "", trim: true, maxlength: 120 },

@@ -34,7 +34,7 @@ async function seed() {
 
   const adminEmail = process.env.ADMIN_SEED_EMAIL?.trim().toLowerCase();
   const adminPassword = process.env.ADMIN_SEED_PASSWORD;
-  const adminName = process.env.ADMIN_SEED_NAME?.trim() || "MS WATCHES Admin";
+  const adminName = process.env.ADMIN_SEED_NAME?.trim() || "Minutes2Style Admin";
 
   if (adminEmail && adminPassword) {
     const passwordHash = await bcrypt.hash(adminPassword, 12);

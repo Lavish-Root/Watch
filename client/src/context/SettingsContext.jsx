@@ -3,9 +3,9 @@ import { getFallbackCategories } from "../data/catalogFallback";
 import { apiRequest } from "../services/api";
 
 const DEFAULT_SETTINGS = {
-  brandName: "MS WATCHES",
-  announcement: "MS WATCHES · Insured signature box delivery across India · 30-day unworn return guarantee",
-  storeName: "MS WATCHES Flagship Boutique",
+  brandName: "Minutes2Style",
+  announcement: "Minutes2Style · Insured signature box delivery across India · 30-day unworn return guarantee",
+  storeName: "Minutes2Style Flagship Boutique",
   storeAddress: "Boutique address configurable in Admin CMS",
   storeHours: "Monday – Sunday · 11:00 AM – 8:30 PM IST",
   supportPhone: "",
@@ -15,20 +15,20 @@ const DEFAULT_SETTINGS = {
   shippingFee: 250,
   dollyVisit: {
     enabled: true,
-    badge: "Seen at MS WATCHES",
+    badge: "Seen at Minutes2Style",
     title: "A Store Worth Visiting",
-    subtitle: "Notable guests & YouTube personality Dolly Chai Wala at the MS WATCHES boutique",
+    subtitle: "Notable guests & YouTube personality Dolly Chai Wala at the Minutes2Style boutique",
     story:
-      "Collectors, stylists, and notable guests — including YouTube personality Dolly Chai Wala — have visited the MS WATCHES boutique to explore our curated men's and women's timepieces up close.",
+      "Collectors, stylists, and notable guests — including YouTube personality Dolly Chai Wala — have visited the Minutes2Style boutique to explore our curated men's and women's timepieces up close.",
     imageUrl: "/assets/img/dolly_visit.webp",
-    imageAlt: "Dolly Chai Wala visiting the MS WATCHES boutique with a signature watch presentation box",
+    imageAlt: "Dolly Chai Wala visiting the Minutes2Style boutique with a signature watch presentation box",
     youtubeUrl: "",
     visitDate: "Boutique Visit Feature",
   },
   seo: {
-    defaultTitle: "MS WATCHES · Luxury Watches for Men & Women",
+    defaultTitle: "Minutes2Style · Luxury Watches for Men & Women",
     defaultDescription:
-      "Discover MS WATCHES — luxury watches for men and women featuring open-worked mechanical calibres, fired enamel dials, and insured delivery.",
+      "Discover Minutes2Style — luxury watches for men and women featuring open-worked mechanical calibres, fired enamel dials, and insured delivery.",
     ogImage: "/assets/poster.webp",
   },
 };

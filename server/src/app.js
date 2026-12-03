@@ -62,7 +62,7 @@ app.use(verifyCsrf);
 app.use("/uploads", express.static(UPLOADS_DIR, { maxAge: "7d" }));
 
 app.get("/api/health", (_req, res) => {
-  res.json({ status: "ok", brand: "MS WATCHES", timestamp: new Date().toISOString() });
+  res.json({ status: "ok", brand: "Minutes2Style", timestamp: new Date().toISOString() });
 });
 
 app.use("/api/auth", authRoutes);

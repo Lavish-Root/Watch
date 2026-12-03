@@ -84,7 +84,7 @@ export function ProductDetailPage() {
       "@type": "Product",
       name: product.name,
       sku: product.sku,
-      brand: { "@type": "Brand", name: product.brand || "MS WATCHES" },
+      brand: { "@type": "Brand", name: product.brand || "Minutes2Style" },
       description: product.description,
       image: product.images?.map((i) => i.url) || [],
       offers: {
@@ -97,7 +97,7 @@ export function ProductDetailPage() {
   }, [product]);
 
   useDocumentSeo({
-    title: product ? `${product.name} · MS WATCHES` : "Timepiece · MS WATCHES",
+    title: product ? `${product.name} · Minutes2Style` : "Timepiece · Minutes2Style",
     description: product?.description,
     canonicalPath: product ? `/products/${product.slug}` : undefined,
     ogImage: product ? getPrimaryImage(product) : undefined,
@@ -141,7 +141,7 @@ export function ProductDetailPage() {
 
   const whatsappUrl = settings?.whatsappNumber
     ? `https://wa.me/${settings.whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(
-        `Hello MS WATCHES, I have a question about ${product.name} (${product.sku}).`
+        `Hello Minutes2Style, I have a question about ${product.name} (${product.sku}).`
       )}`
     : null;
 
@@ -196,7 +196,7 @@ export function ProductDetailPage() {
 
           <h1 className="pdp-title">{product.name}</h1>
           <p style={{ color: "var(--muted)", fontSize: 14 }}>
-            {product.brand || "MS WATCHES"} · SKU {product.sku} · {product.tagline}
+            {product.brand || "Minutes2Style"} · SKU {product.sku} · {product.tagline}
           </p>
 
           <div className="price-row">
@@ -230,7 +230,7 @@ export function ProductDetailPage() {
               <Droplets size={16} /> Water Resistant Boutique Construction
             </li>
             <li>
-              <Award size={16} /> 2-Year MS WATCHES Workshop Warranty
+              <Award size={16} /> 2-Year Minutes2Style Workshop Warranty
             </li>
           </ul>
 

@@ -19,8 +19,8 @@ export function CartPage() {
   const [appliedCode, setAppliedCode] = useState("");
 
   useDocumentSeo({
-    title: "Your Cart · MS WATCHES",
-    description: "Review your selected MS WATCHES timepieces before insured checkout.",
+    title: "Your Cart · Minutes2Style",
+    description: "Review your selected Minutes2Style timepieces before insured checkout.",
     canonicalPath: "/cart",
   });
 
@@ -49,7 +49,7 @@ export function CartPage() {
     <div className="page-shell container">
       <div className="section-head">
         <div>
-          <p className="eyebrow">MS WATCHES · Shopping Bag</p>
+          <p className="eyebrow">Minutes2Style · Shopping Bag</p>
           <h1 className="display-title">
             Your Cart <span style={{ color: "var(--gold)", fontSize: "0.65em" }}>({totals.count} Items)</span>
           </h1>

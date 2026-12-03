@@ -35,7 +35,7 @@ class ErrorBoundary extends Component {
     if (this.state.hasError) {
       return (
         <div className="page-shell container" style={{ textAlign: "center", paddingBlock: 120 }}>
-          <h1 className="display-title">MS WATCHES</h1>
+          <h1 className="display-title">Minutes2Style</h1>
           <p style={{ color: "var(--muted)", marginBlock: 16 }}>{this.state.message}</p>
           <a href="/" className="btn btn-gold">
             Reload Storefront
@@ -60,7 +60,7 @@ function ScrollManager() {
 function RouteFallback() {
   return (
     <div className="page-shell container" style={{ display: "grid", placeItems: "center" }}>
-      <p style={{ color: "var(--muted)" }}>Loading MS WATCHES...</p>
+      <p style={{ color: "var(--muted)" }}>Loading Minutes2Style...</p>
     </div>
   );
 }

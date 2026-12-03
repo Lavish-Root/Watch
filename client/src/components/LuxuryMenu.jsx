@@ -61,7 +61,7 @@ const DESKTOP_MENU_ITEMS = [
     to: "/about",
     image: "/assets/img/detail_movement.webp",
     fit: "cover",
-    badge: "MS WATCHES Maison",
+    badge: "Minutes2Style Maison",
     caption: "Visit our flagship showroom or connect with our concierge.",
   },
   {
@@ -118,7 +118,7 @@ export function LuxuryMenu({
           className="lux-menu"
           role="dialog"
           aria-modal="true"
-          aria-label="MS WATCHES Navigation"
+          aria-label="Minutes2Style Navigation"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -142,7 +142,7 @@ export function LuxuryMenu({
 
               <Link to="/" className="lux-menu-brand" onClick={onClose}>
                 {markSvg}
-                <span>{brandName || "MS WATCHES"}</span>
+                <span>{brandName || "Minutes2Style"}</span>
               </Link>
 
               <div className="lux-menu-tools">
@@ -290,7 +290,7 @@ export function LuxuryMenu({
             {/* Bottom Concierge Strip */}
             <footer className="lux-menu-foot">
               <div className="lux-menu-foot-meta">
-                <span>{settings?.storeName || "MS WATCHES Flagship Boutique"}</span>
+                <span>{settings?.storeName || "Minutes2Style Flagship Boutique"}</span>
                 <span>{settings?.storeHours || "Mon – Sun · 11:00 AM – 8:30 PM IST"}</span>
                 <span>{settings?.supportEmail || "concierge@mswatches.in"}</span>
               </div>

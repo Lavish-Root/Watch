@@ -27,8 +27,8 @@ export function OrderTrackingPage() {
   const [error, setError] = useState("");
 
   useDocumentSeo({
-    title: routeOrderNo ? `Order ${routeOrderNo} · MS WATCHES` : "My Orders & Tracking · MS WATCHES",
-    description: "Track your MS WATCHES order status and insured shipment details.",
+    title: routeOrderNo ? `Order ${routeOrderNo} · Minutes2Style` : "My Orders & Tracking · Minutes2Style",
+    description: "Track your Minutes2Style order status and insured shipment details.",
     canonicalPath: routeOrderNo ? `/orders/${routeOrderNo}` : "/orders",
   });
 
@@ -68,7 +68,7 @@ export function OrderTrackingPage() {
     <div className="page-shell container">
       <div className="section-head">
         <div>
-          <p className="eyebrow">MS WATCHES · Client Concierge</p>
+          <p className="eyebrow">Minutes2Style · Client Concierge</p>
           <h1 className="display-title">
             {location.state?.justPlaced ? "Order Confirmed" : "My Orders"}
           </h1>

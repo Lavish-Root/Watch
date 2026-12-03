@@ -785,7 +785,7 @@ export function HeroStage({ liveProducts = [] }) {
         <div className="dark" ref={darkRef} aria-hidden="true" />
 
         <div className="hero">
-          <h1 className="hero-type" ref={heroTypeRef} aria-label="Timeless Elegance On Your Wrist · MS WATCHES">
+          <h1 className="hero-type" ref={heroTypeRef} aria-label="Timeless Elegance On Your Wrist · Minutes2Style">
             <span className="line" aria-hidden="true">
               <span className="w l">
                 <span>Time</span>
@@ -805,13 +805,13 @@ export function HeroStage({ liveProducts = [] }) {
           </h1>
 
           <div className="hero-tags" data-hero-tags>
-            <span className="tag">MS WATCHES · Calibre Ouvert</span>
+            <span className="tag">Minutes2Style · Calibre Ouvert</span>
             <span className="tag">Rose gold, 41 mm</span>
           </div>
 
           <div className="hero-words" data-hero-words>
             <span>Timeless Elegance.</span>
-            <span>MS WATCHES Boutique.</span>
+            <span>Minutes2Style Boutique.</span>
             <span>On Your Wrist.</span>
           </div>
 
@@ -858,7 +858,7 @@ export function HeroStage({ liveProducts = [] }) {
 
         <div className="say" ref={sayRef}>
           <div className="say-labels">
-            <span>MS WATCHES</span>
+            <span>Minutes2Style</span>
             <span>Signature Box</span>
           </div>
           <p className="st-type" ref={sayTypeRef} aria-label="Every wheel on show. Every hour yours.">
@@ -912,7 +912,7 @@ export function HeroStage({ liveProducts = [] }) {
           </div>
 
           <div className="col-copy">
-            <p className="eyebrow">MS WATCHES · Atelier Stage</p>
+            <p className="eyebrow">Minutes2Style · Atelier Stage</p>
             <h2 className="col-title">
               <span>Six dials,</span> <span className="it">one house</span>
             </h2>
@@ -1010,7 +1010,7 @@ export function HeroStage({ liveProducts = [] }) {
             src="/assets/img/box-768.webp"
             srcSet="/assets/img/box-768.webp 768w, /assets/img/box.webp 1536w"
             sizes="(max-width: 767px) 86vw, 66vh"
-            alt="Signature MS WATCHES presentation box"
+            alt="Signature Minutes2Style presentation box"
             loading="lazy"
           />
         </div>
@@ -1034,7 +1034,7 @@ export function HeroStage({ liveProducts = [] }) {
               src="/assets/img/w1_top_nohands.webp"
               srcSet="/assets/img/w1_top_nohands-512.webp 512w, /assets/img/w1_top_nohands.webp 1024w"
               sizes="(max-width: 767px) 62vw, 46vh"
-              alt="MS WATCHES Calibre Ouvert"
+              alt="Minutes2Style Calibre Ouvert"
               fetchPriority="high"
             />
             <div className="hands">
@@ -1087,7 +1087,7 @@ export function HeroStage({ liveProducts = [] }) {
               </button>
             </div>
             <div className="look-info">
-              <p className="eyebrow">MS WATCHES · {lookWatch.tagline}</p>
+              <p className="eyebrow">Minutes2Style · {lookWatch.tagline}</p>
               <h2 className="look-name" id="look-name">
                 {lookWatch.name}
               </h2>

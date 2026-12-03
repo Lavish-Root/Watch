@@ -58,7 +58,7 @@ export async function apiRequest(path, options = {}) {
       credentials: "include",
     });
   } catch {
-    const err = new Error("Unable to reach the MS WATCHES API server.");
+    const err = new Error("Unable to reach the Minutes2Style API server.");
     err.isBackendUnavailable = true;
     throw err;
   }

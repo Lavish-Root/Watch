@@ -8,8 +8,8 @@ export function BoutiquePage() {
   const { settings } = useSettings();
 
   useDocumentSeo({
-    title: "The Boutique & Concierge · MS WATCHES",
-    description: "Visit the MS WATCHES boutique, explore our craftsmanship ethos, or contact our horology concierge.",
+    title: "The Boutique & Concierge · Minutes2Style",
+    description: "Visit the Minutes2Style boutique, explore our craftsmanship ethos, or contact our horology concierge.",
     canonicalPath: "/about",
   });
 
@@ -22,12 +22,12 @@ export function BoutiquePage() {
       <div className="container">
         <div className="section-head">
           <div>
-            <p className="eyebrow">Maison MS WATCHES</p>
+            <p className="eyebrow">Maison Minutes2Style</p>
             <h1 className="display-title">
               Built for Collectors, <span className="it" style={{ color: "var(--gold)" }}>Styled for Today</span>
             </h1>
             <p className="section-sub" style={{ marginTop: 12 }}>
-              MS WATCHES brings together architectural watchmaking, high-fashion editorial discipline, and trustworthy
+              Minutes2Style brings together architectural watchmaking, high-fashion editorial discipline, and trustworthy
               client service for men and women.
             </p>
           </div>
@@ -39,7 +39,7 @@ export function BoutiquePage() {
         <div className="checkout-grid" style={{ marginBottom: 56 }}>
           <div className="panel-box">
             <h2 style={{ fontFamily: "var(--display)", fontSize: 32, fontWeight: 400 }}>
-              {settings?.storeName || "MS WATCHES Flagship Boutique"}
+              {settings?.storeName || "Minutes2Style Flagship Boutique"}
             </h2>
             <p style={{ display: "flex", alignItems: "flex-start", gap: 10, color: "var(--muted)" }}>
               <MapPin size={18} style={{ color: "var(--gold)", flex: "none", marginTop: 3 }} />
@@ -69,7 +69,7 @@ export function BoutiquePage() {
           <div className="panel-box">
             <h2 style={{ fontFamily: "var(--display)", fontSize: 32, fontWeight: 400 }}>Delivery &amp; Returns</h2>
             <p style={{ fontSize: 14.5, color: "var(--muted)" }}>
-              Every MS WATCHES timepiece ships in our lacquered presentation box with full transit insurance and
+              Every Minutes2Style timepiece ships in our lacquered presentation box with full transit insurance and
               tamper-evident sealing.
             </p>
             <p style={{ fontSize: 14.5, color: "var(--muted)" }}>

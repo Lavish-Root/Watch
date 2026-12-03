@@ -16,7 +16,7 @@ export function EditorialShowcase() {
           >
             <img
               src="/assets/img/editorial_marble.webp"
-              alt="MS WATCHES men's rose-gold open-worked chronograph and women's champagne dress watch resting on Nero Marquina marble"
+              alt="Minutes2Style men's rose-gold open-worked chronograph and women's champagne dress watch resting on Nero Marquina marble"
               decoding="async"
             />
           </motion.div>
@@ -29,13 +29,13 @@ export function EditorialShowcase() {
             transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           >
             <p className="eyebrow" style={{ color: "var(--gold-deep)" }}>
-              MS WATCHES · Editorial Campaign
+              Minutes2Style · Editorial Campaign
             </p>
             <h2 id="campaign-heading">
               Architecture on the wrist, <span className="it" style={{ color: "var(--gold-deep)" }}>for him &amp; her.</span>
             </h2>
             <p>
-              From bold 42 mm open-worked chronographs to luminous 38 mm fired-enamel silhouettes, every MS WATCHES
+              From bold 42 mm open-worked chronographs to luminous 38 mm fired-enamel silhouettes, every Minutes2Style
               reference balances weight, proportion, and quiet confidence.
             </p>
             <div className="campaign-actions">

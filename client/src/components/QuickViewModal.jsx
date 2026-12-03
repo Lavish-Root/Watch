@@ -44,7 +44,7 @@ export function QuickViewModal({ product, onClose }) {
 
           <div className="pdp-info">
             <p className="eyebrow">
-              {product.brand || "MS WATCHES"} ·{" "}
+              {product.brand || "Minutes2Style"} ·{" "}
               {product.gender === "mens" ? "Men's Collection" : "Women's Collection"}
             </p>
             <h2 className="pdp-title" style={{ fontSize: "clamp(32px, 4vw, 48px)" }}>

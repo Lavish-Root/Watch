@@ -30,13 +30,13 @@ export function DollyVisitSection() {
             {embedUrl ? (
               <iframe
                 src={embedUrl}
-                title={visit?.subtitle || "Seen at MS WATCHES"}
+                title={visit?.subtitle || "Seen at Minutes2Style"}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
                 loading="lazy"
               />
             ) : hasPhoto ? (
-              <img src={resolvedPhotoUrl} alt={visit.imageAlt || "Boutique visit at MS WATCHES"} decoding="async" />
+              <img src={resolvedPhotoUrl} alt={visit.imageAlt || "Boutique visit at Minutes2Style"} decoding="async" />
             ) : (
               <div className="dolly-placeholder">
                 <div className="dolly-placeholder-inner">
@@ -59,7 +59,7 @@ export function DollyVisitSection() {
           <div className="dolly-copy">
             <span className="dolly-badge">
               <Sparkles size={13} />
-              {visit?.badge || "Seen at MS WATCHES"}
+              {visit?.badge || "Seen at Minutes2Style"}
             </span>
             <h2 id="seen-at-ms-heading">Dolly Chai Wala</h2>
             <p className="dolly-subtitle">{visit?.title || "A store worth visiting!"}</p>
@@ -68,7 +68,7 @@ export function DollyVisitSection() {
             <div className="dolly-meta">
               <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
                 <MapPin size={14} style={{ color: "var(--gold)" }} />
-                {settings?.storeName || "MS WATCHES Flagship Boutique"}
+                {settings?.storeName || "Minutes2Style Flagship Boutique"}
               </span>
               <span>{settings?.storeHours}</span>
             </div>
@@ -97,15 +97,15 @@ export function DollyVisitSection() {
             >
               <X size={20} />
             </button>
-            <p className="eyebrow">{visit?.badge || "Seen at MS WATCHES"}</p>
+            <p className="eyebrow">{visit?.badge || "Seen at Minutes2Style"}</p>
             <h3 style={{ fontFamily: "var(--display)", fontSize: 32, fontWeight: 400 }}>
-              Dolly Chai Wala · MS WATCHES Boutique
+              Dolly Chai Wala · Minutes2Style Boutique
             </h3>
             {embedUrl ? (
               <div style={{ aspectRatio: "16/9", width: "100%", overflow: "hidden", borderRadius: 8, border: "1px solid var(--line)" }}>
                 <iframe
                   src={embedUrl}
-                  title="MS WATCHES Store Visit"
+                  title="Minutes2Style Store Visit"
                   style={{ width: "100%", height: "100%", border: 0 }}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
@@ -116,7 +116,7 @@ export function DollyVisitSection() {
                 {hasPhoto && (
                   <img
                     src={resolvedPhotoUrl}
-                    alt={visit.imageAlt || "MS WATCHES visit"}
+                    alt={visit.imageAlt || "Minutes2Style visit"}
                     style={{ maxHeight: 460, width: "100%", objectFit: "contain", background: "var(--bg-deep)", borderRadius: 8 }}
                   />
                 )}
