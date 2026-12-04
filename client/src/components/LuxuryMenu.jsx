@@ -57,7 +57,7 @@ const DESKTOP_MENU_ITEMS = [
   {
     num: "06",
     label: "Boutique & Contact",
-    sub: "Store visit, Dolly Chai Wala feature & hours",
+    sub: "Showroom address, hours & boutique concierge",
     to: "/about",
     image: "/assets/img/detail_movement.webp",
     fit: "cover",

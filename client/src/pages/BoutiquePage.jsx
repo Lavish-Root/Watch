@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { DollyVisitSection } from "../components/DollyVisitSection";
 import { useSettings } from "../context/SettingsContext";
 import { useDocumentSeo } from "../hooks/useDocumentSeo";
 
@@ -82,8 +81,6 @@ export function BoutiquePage() {
           </div>
         </div>
       </div>
-
-      <DollyVisitSection />
     </div>
   );
 }

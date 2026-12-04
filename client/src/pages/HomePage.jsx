@@ -10,7 +10,6 @@ import { HeroStage } from "../components/HeroStage";
 import { ProductCard } from "../components/ProductCard";
 import { QuickViewModal } from "../components/QuickViewModal";
 import { EditorialShowcase } from "../components/EditorialShowcase";
-import { DollyVisitSection } from "../components/DollyVisitSection";
 import { useSettings } from "../context/SettingsContext";
 import { useDocumentSeo } from "../hooks/useDocumentSeo";
 import { FALLBACK_PRODUCTS } from "../data/catalogFallback";
@@ -308,9 +307,6 @@ export function HomePage() {
           )}
         </div>
       </section>
-
-      {/* Seen at Minutes2Style — Dolly Chai Wala */}
-      <DollyVisitSection />
 
       {/* Editorial Lookbook Campaign */}
       <EditorialShowcase />

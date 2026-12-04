@@ -20,20 +20,16 @@ const siteSettingsSchema = new mongoose.Schema(
     freeShippingThreshold: { type: Number, default: 5000 },
     shippingFee: { type: Number, default: 250 },
     dollyVisit: {
-      enabled: { type: Boolean, default: true },
+      enabled: { type: Boolean, default: false },
       badge: { type: String, default: "Featured Store Visit" },
-      title: { type: String, default: "Seen at Minutes2Style" },
-      subtitle: { type: String, default: "When Dolly Chai Wala visited the Minutes2Style boutique" },
-      story: {
-        type: String,
-        default:
-          "Minutes2Style has welcomed collectors, style enthusiasts, and notable guests including YouTube personality Dolly Chai Wala to experience our timepieces in person. Upload the authorized store-visit photograph or link the official visit video directly from the Admin CMS.",
-      },
+      title: { type: String, default: "" },
+      subtitle: { type: String, default: "" },
+      story: { type: String, default: "" },
       imageUrl: { type: String, default: "" },
       imagePublicId: { type: String, default: "" },
-      imageAlt: { type: String, default: "Minutes2Style boutique interior showcase" },
+      imageAlt: { type: String, default: "" },
       youtubeUrl: { type: String, default: "" },
-      visitDate: { type: String, default: "Boutique Visit Archive" },
+      visitDate: { type: String, default: "" },
     },
     seo: {
       defaultTitle: { type: String, default: "Minutes2Style · Luxury Men's & Women's Timepieces" },

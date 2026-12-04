@@ -13,18 +13,6 @@ const DEFAULT_SETTINGS = {
   supportEmail: "concierge@mswatches.in",
   freeShippingThreshold: 5000,
   shippingFee: 250,
-  dollyVisit: {
-    enabled: true,
-    badge: "Seen at Minutes2Style",
-    title: "A Store Worth Visiting",
-    subtitle: "Notable guests & YouTube personality Dolly Chai Wala at the Minutes2Style boutique",
-    story:
-      "Collectors, stylists, and notable guests — including YouTube personality Dolly Chai Wala — have visited the Minutes2Style boutique to explore our curated men's and women's timepieces up close.",
-    imageUrl: "/assets/img/dolly_visit.webp",
-    imageAlt: "Dolly Chai Wala visiting the Minutes2Style boutique with a signature watch presentation box",
-    youtubeUrl: "",
-    visitDate: "Boutique Visit Feature",
-  },
   seo: {
     defaultTitle: "Minutes2Style · Luxury Watches for Men & Women",
     defaultDescription:
@@ -51,11 +39,6 @@ export function SettingsProvider({ children }) {
       setSettings((prev) => ({
         ...prev,
         ...live,
-        dollyVisit: {
-          ...prev.dollyVisit,
-          ...live.dollyVisit,
-          imageUrl: live.dollyVisit?.imageUrl || prev.dollyVisit?.imageUrl || "",
-        },
       }));
     }
     if (categoriesRes.status === "fulfilled" && categoriesRes.value?.categories) {

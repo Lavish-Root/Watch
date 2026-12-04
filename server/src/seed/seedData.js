@@ -352,19 +352,6 @@ export const seedSettings = {
   supportEmail: "concierge@mswatches.in",
   freeShippingThreshold: 5000,
   shippingFee: 250,
-  dollyVisit: {
-    enabled: true,
-    badge: "Seen at Minutes2Style",
-    title: "A Store Worth Visiting",
-    subtitle: "Notable guests & YouTube personality Dolly Chai Wala at the Minutes2Style boutique",
-    story:
-      "Collectors, stylists, and guests — including famous YouTube personality Dolly Chai Wala — have visited the Minutes2Style boutique to explore our curated men's and women's timepieces up close. Authorized store-visit photography and official YouTube video links can be uploaded directly via the Admin CMS.",
-    imageUrl: "/assets/img/dolly_visit.webp",
-    imagePublicId: "",
-    imageAlt: "Dolly Chai Wala visiting the Minutes2Style boutique with a signature watch presentation box",
-    youtubeUrl: "",
-    visitDate: "Boutique Visit Feature",
-  },
   seo: {
     defaultTitle: "Minutes2Style · Luxury Watches for Men & Women",
     defaultDescription:

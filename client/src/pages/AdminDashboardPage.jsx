@@ -194,28 +194,6 @@ export function AdminDashboardPage() {
     }
   };
 
-  const handleUploadDollyPhoto = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    try {
-      const fd = new FormData();
-      fd.append("images", file);
-      const res = await apiRequest("/api/admin/upload?folder=cms", { method: "POST", body: fd });
-      const img = res.images?.[0];
-      if (img) {
-        setCmsForm((prev) => ({
-          ...prev,
-          dollyVisit: { ...prev.dollyVisit, imageUrl: img.url, imagePublicId: img.publicId },
-        }));
-        showToast("Visit photograph uploaded. Save Boutique Settings to publish.");
-      }
-    } catch (err) {
-      showToast(err.message || "Upload failed.");
-    } finally {
-      e.target.value = "";
-    }
-  };
-
   const handleSaveSettings = async (e) => {
     e.preventDefault();
     try {
@@ -254,7 +232,7 @@ export function AdminDashboardPage() {
             <FolderKanban size={17} /> Collections &amp; Coupons
           </button>
           <button type="button" className={tab === "settings" ? "is-active" : ""} onClick={() => setTab("settings")}>
-            <Settings size={17} /> Store &amp; Dolly Visit
+            <Settings size={17} /> Store Settings
           </button>
         </nav>
 
@@ -647,13 +625,12 @@ export function AdminDashboardPage() {
           <form onSubmit={handleSaveSettings} style={{ display: "grid", gap: 24 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
               <h2 style={{ fontFamily: "var(--display)", fontSize: 38, fontWeight: 400 }}>
-                Store Settings &amp; Dolly Chai Wala Section
+                Store Settings
               </h2>
               <button type="submit" className="btn btn-dark">Publish Changes</button>
             </div>
 
-            <div className="checkout-grid">
-              <div className="panel-box">
+            <div className="panel-box">
                 <h3 style={{ fontFamily: "var(--display)", fontSize: 26 }}>Boutique &amp; Shipping</h3>
                 <div className="field-group">
                   <label className="field-label">Announcement Bar</label>
@@ -719,101 +696,6 @@ export function AdminDashboardPage() {
                     />
                   </div>
                 </div>
-              </div>
-
-              <div className="panel-box">
-                <h3 style={{ fontFamily: "var(--display)", fontSize: 26 }}>Seen at Minutes2Style (Dolly Chai Wala)</h3>
-                <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 14 }}>
-                  <input
-                    type="checkbox"
-                    checked={cmsForm.dollyVisit?.enabled !== false}
-                    onChange={(e) =>
-                      setCmsForm({ ...cmsForm, dollyVisit: { ...cmsForm.dollyVisit, enabled: e.target.checked } })
-                    }
-                  />
-                  Show section on Homepage &amp; Boutique page
-                </label>
-
-                <div className="field-group">
-                  <label className="field-label">Badge Text</label>
-                  <input
-                    className="field-input"
-                    value={cmsForm.dollyVisit?.badge || ""}
-                    onChange={(e) =>
-                      setCmsForm({ ...cmsForm, dollyVisit: { ...cmsForm.dollyVisit, badge: e.target.value } })
-                    }
-                  />
-                </div>
-                <div className="field-group">
-                  <label className="field-label">Section Heading</label>
-                  <input
-                    className="field-input"
-                    value={cmsForm.dollyVisit?.title || ""}
-                    onChange={(e) =>
-                      setCmsForm({ ...cmsForm, dollyVisit: { ...cmsForm.dollyVisit, title: e.target.value } })
-                    }
-                  />
-                </div>
-                <div className="field-group">
-                  <label className="field-label">Subtitle</label>
-                  <input
-                    className="field-input"
-                    value={cmsForm.dollyVisit?.subtitle || ""}
-                    onChange={(e) =>
-                      setCmsForm({ ...cmsForm, dollyVisit: { ...cmsForm.dollyVisit, subtitle: e.target.value } })
-                    }
-                  />
-                </div>
-                <div className="field-group">
-                  <label className="field-label">Editorial Story</label>
-                  <textarea
-                    rows={3}
-                    className="field-textarea"
-                    value={cmsForm.dollyVisit?.story || ""}
-                    onChange={(e) =>
-                      setCmsForm({ ...cmsForm, dollyVisit: { ...cmsForm.dollyVisit, story: e.target.value } })
-                    }
-                  />
-                </div>
-                <div className="field-group">
-                  <label className="field-label">Authorized Store Visit Photo</label>
-                  <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-                    <label className="btn btn-line btn-sm" style={{ cursor: "pointer" }}>
-                      <Upload size={14} /> Upload Photo
-                      <input type="file" accept="image/*" hidden onChange={handleUploadDollyPhoto} />
-                    </label>
-                    {cmsForm.dollyVisit?.imageUrl && (
-                      <button
-                        type="button"
-                        className="btn btn-line btn-sm"
-                        onClick={() =>
-                          setCmsForm({ ...cmsForm, dollyVisit: { ...cmsForm.dollyVisit, imageUrl: "", imagePublicId: "" } })
-                        }
-                      >
-                        Clear Photo
-                      </button>
-                    )}
-                  </div>
-                  {cmsForm.dollyVisit?.imageUrl && (
-                    <img
-                      src={cmsForm.dollyVisit.imageUrl}
-                      alt="Visit preview"
-                      style={{ maxHeight: 140, width: "auto", marginTop: 8, border: "1px solid var(--line)" }}
-                    />
-                  )}
-                </div>
-                <div className="field-group">
-                  <label className="field-label">Official YouTube Video URL (Optional)</label>
-                  <input
-                    className="field-input"
-                    placeholder="https://www.youtube.com/watch?v=..."
-                    value={cmsForm.dollyVisit?.youtubeUrl || ""}
-                    onChange={(e) =>
-                      setCmsForm({ ...cmsForm, dollyVisit: { ...cmsForm.dollyVisit, youtubeUrl: e.target.value } })
-                    }
-                  />
-                </div>
-              </div>
             </div>
 
             <div className="panel-box">
